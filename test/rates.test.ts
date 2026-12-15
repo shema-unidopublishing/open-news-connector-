@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildRates, filterRows, lastChange, mergeSeries, parseCsv, parseRssCb, recentMoves, renderMovesForBrief, renderRatesForModel, RATE_NOTICES } from "../src/rates.js";
+import { buildRates, RatesService, filterRows, lastChange, mergeSeries, parseCsv, parseRssCb, recentMoves, renderMovesForBrief, renderRatesForModel, RATE_NOTICES } from "../src/rates.js";
 
 const NOW = Date.parse("2026-12-15T18:00:00Z");
 
@@ -127,4 +127,19 @@ test("filters by country name, code and recent change, and renders credits", asy
   const brief = renderMovesForBrief(recentMoves(snap, 7, NOW), snap);
   assert.match(brief, /Rate moves/);
   assert.match(brief, /Canada \(Bank of Canada\): 2.50, changed 2026-12-14 \(down 25 bp from 2.75\)/);
+});
+
+test("a fresh shared snapshot is used without fetching, and a full one is shared", async () => {
+  let fetches = 0;
+  const counting = (async (u: string | URL | Request, i?: RequestInit) => { fetches++; return fake()(u, i); }) as typeof fetch;
+  let stored: Awaited<ReturnType<typeof buildRates>> | undefined;
+  const share = { get: async () => stored, put: async (s: typeof stored & object) => { stored = s; } };
+  const first = new RatesService({ fetch: counting, now: () => NOW }, 3600_000, share);
+  await first.get();
+  assert.ok(fetches > 0 && stored, "first copy fetches and shares");
+  const n = fetches;
+  const second = new RatesService({ fetch: counting, now: () => Date.parse(stored!.fetchedAt) + 60_000 }, 3600_000, share);
+  const snap = await second.get();
+  assert.equal(fetches, n, "second copy reads the shared snapshot");
+  assert.equal(snap.rows.length, stored!.rows.length);
 });

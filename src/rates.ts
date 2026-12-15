@@ -288,6 +288,12 @@ export interface RatesDeps {
   now?: () => number;
 }
 
+/** A store shared by every copy of the Worker (the Cache API in production), so a fresh copy can skip the slow fetch. */
+export interface RatesShare {
+  get(): Promise<RatesSnapshot | undefined>;
+  put(snap: RatesSnapshot): Promise<void>;
+}
+
 export async function buildRates(deps: RatesDeps = {}): Promise<RatesSnapshot> {
   const f = deps.fetch ?? fetch;
   const t = (deps.now ?? Date.now)();
@@ -378,19 +384,26 @@ export async function buildRates(deps: RatesDeps = {}): Promise<RatesSnapshot> {
 export class RatesService {
   private cached?: { at: number; snap: RatesSnapshot };
   private pending?: Promise<RatesSnapshot>;
-  constructor(private deps: RatesDeps = {}, private ttlMs = 3600_000) {}
+  constructor(private deps: RatesDeps = {}, private ttlMs = 3600_000, private share?: RatesShare) {}
 
   async get(): Promise<RatesSnapshot> {
     const t = (this.deps.now ?? Date.now)();
     if (this.cached && t - this.cached.at < this.ttlMs) return this.cached.snap;
-    this.pending ??= buildRates(this.deps)
-      .then((snap) => {
-        // Keep a snapshot with gaps for only five minutes so a brief outage heals quickly.
-        this.cached = { at: snap.unavailable.length ? t - this.ttlMs + 300_000 : t, snap };
-        return snap;
-      })
-      .finally(() => (this.pending = undefined));
+    this.pending ??= this.load(t).finally(() => (this.pending = undefined));
     return this.pending;
+  }
+
+  private async load(t: number): Promise<RatesSnapshot> {
+    const shared = await this.share?.get().catch(() => undefined);
+    if (shared && t - Date.parse(shared.fetchedAt) < this.ttlMs) {
+      this.cached = { at: Date.parse(shared.fetchedAt), snap: shared };
+      return shared;
+    }
+    const snap = await buildRates(this.deps);
+    // Keep a snapshot with gaps for only five minutes so a brief outage heals quickly.
+    this.cached = { at: snap.unavailable.length ? t - this.ttlMs + 300_000 : t, snap };
+    if (!snap.unavailable.length) await this.share?.put(snap).catch(() => undefined);
+    return snap;
   }
 }
 

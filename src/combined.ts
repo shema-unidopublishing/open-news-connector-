@@ -21,7 +21,7 @@ import { Policy, renderArticleForModel, type SearchHit } from "./policy.js";
 import { searchScored } from "./search.js";
 import { CARD_HTML, CARD_URI } from "./ui/card.js";
 import { CARDS_TITLE, renderCardsForModel } from "./cards.js";
-import { RatesService, filterRows, recentMoves, renderMovesForBrief, renderRatesForModel } from "./rates.js";
+import { RatesService, type RatesSnapshot, filterRows, recentMoves, renderMovesForBrief, renderRatesForModel } from "./rates.js";
 
 export const OPEN_NEWS_NAME = "Open News Connector";
 
@@ -93,9 +93,9 @@ export function createCombined(deps: CombinedDeps) {
   const linkSecret = env.LINK_SIGNING_SECRET;
   const rates = deps.rates ?? new RatesService({ fetch: deps.fetch, now });
   /** Recent rate moves for the briefing, given up on after a few seconds so the briefing is never held up. */
-  async function briefMoves(): Promise<string> {
+  async function briefMoves(early: Promise<RatesSnapshot | undefined>): Promise<string> {
     try {
-      const snap = await Promise.race([rates.get(), new Promise<undefined>((r) => setTimeout(() => r(undefined), 4000))]);
+      const snap = await Promise.race([early, new Promise<undefined>((r) => setTimeout(() => r(undefined), 4000))]);
       return snap ? renderMovesForBrief(recentMoves(snap, 7, now()), snap) : "";
     } catch {
       return "";
@@ -296,6 +296,8 @@ export function createCombined(deps: CombinedDeps) {
           };
         },
         handler: async ({ topic, chosen, sinceHours, format }) => {
+          // Start the rates fetch now, so it runs while the stories load.
+          const early = format === "cards" && !topic ? rates.get().catch(() => undefined) : undefined;
           const { ok, down } = await lists(chosen);
           const t = now();
           const cutoff = t - sinceHours * 3600_000;
@@ -318,7 +320,7 @@ export function createCombined(deps: CombinedDeps) {
             await deps.meter.record({ type: "brief", at: at(), reader: main.readerHash, tier: main.tier, stories, topical: !!topic, format, client });
             let text = renderCardsForModel({ date: new Date(t).toISOString().slice(0, 10), windowHours: sinceHours, fellBackToLatest: fellBack, sections, maxQuoteWords: quote });
             if (down.length) text += `\n\nCouldn't reach ${down.join(", ")} just now, so they're missing from this briefing. Say so.`;
-            if (!topic) text += await briefMoves();
+            if (early) text += await briefMoves(early);
             return {
               content: [{ type: "text", text }],
               structuredContent: { title: CARDS_TITLE, format, date: new Date(t).toISOString().slice(0, 10), windowHours: sinceHours, fellBackToLatest: fellBack, maxQuoteWords: quote, sections, unavailable: down },

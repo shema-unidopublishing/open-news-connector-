@@ -29,7 +29,7 @@ import type { Directory } from "./directory.js";
 import { docsPage, previewPage, privacyPage, supportPage } from "./ui/legal.js";
 import { OPEN_NEWS_NAME, createCombined } from "./combined.js";
 import { VERSION } from "./app.js";
-import { RatesService } from "./rates.js";
+import { RatesService, type RatesShare, type RatesSnapshot } from "./rates.js";
 
 type Env = Record<string, unknown> & { METER_DB?: D1Like };
 type App = ReturnType<typeof createApp>;
@@ -37,7 +37,20 @@ type App = ReturnType<typeof createApp>;
 let app: App | undefined;
 let proApp: App | undefined;
 let combined: ReturnType<typeof createCombined> | undefined;
-const RATES = new RatesService();
+/** Shares the last full rates snapshot across copies of the Worker through the Cache API, so a cold copy answers at once. */
+const RATES_SHARE_KEY = "https://news.unidopublishing.com/__internal/rates-snapshot";
+const ratesShare: RatesShare = {
+  async get() {
+    const cache = (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default;
+    const hit = await cache?.match(RATES_SHARE_KEY);
+    return hit ? ((await hit.json()) as RatesSnapshot) : undefined;
+  },
+  async put(snap) {
+    const cache = (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default;
+    await cache?.put(RATES_SHARE_KEY, new Response(JSON.stringify(snap), { headers: { "content-type": "application/json", "cache-control": "max-age=3600" } }));
+  },
+};
+const RATES = new RatesService({}, 3600_000, ratesShare);
 
 /** The main publisher on its own (ProPublica: /s/propublica/mcp), now that /mcp covers every live source. */
 const MAIN_ID = config.publisher.id.replace(/-demo$/, "");
