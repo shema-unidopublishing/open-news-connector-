@@ -1,0 +1,64 @@
+{
+  "publisher": {
+    "id": "mongabay",
+    "name": "Mongabay",
+    "homepage": "https://news.mongabay.com/",
+    "description": "Mongabay is a nonprofit conservation and environmental science news platform. Its stories are licensed CC BY-ND 4.0. This connector is not affiliated with or endorsed by Mongabay.",
+    "brandColor": "#2e7d32"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://news.mongabay.com/feed/"
+    ],
+    "maxPages": 1,
+    "bodyField": "content",
+    "summaryField": "firstParagraph",
+    "allowedHosts": [
+      "mongabay.com"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "{byline}, Mongabay ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "CC BY-ND 4.0",
+      "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+    },
+    "rules": [
+      "Do not edit or rewrite quoted Mongabay text; quote it exactly or summarize it in your own words.",
+      "Do not reuse photos, illustrations or other media; the connector serves text only."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "full",
+      "maxWords": 8000,
+      "maxQuoteWords": 100
+    },
+    "subscriber": {
+      "body": "full",
+      "maxWords": 8000,
+      "maxQuoteWords": 100
+    },
+    "subscribeUrl": "https://news.mongabay.com/",
+    "paywallMessage": "Everything here is free to read on {outlet}."
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 48,
+    "maxStories": 6,
+    "sections": [],
+    "style": "A calm, plain-spoken briefing. For each story, say in one or two sentences what Mongabay reported and why it matters, in your own words. Most important first."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

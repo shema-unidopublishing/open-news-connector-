@@ -1,0 +1,65 @@
+{
+  "publisher": {
+    "id": "chalkbeat",
+    "name": "Chalkbeat",
+    "homepage": "https://www.chalkbeat.org/",
+    "description": "Chalkbeat is a nonprofit news organization covering public education in communities across the U.S. Its stories are licensed CC BY-NC-ND 4.0. This connector is not affiliated with or endorsed by Chalkbeat.",
+    "brandColor": "#00635a"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.chalkbeat.org/arc/outboundfeeds/rss/"
+    ],
+    "maxPages": 1,
+    "bodyField": "content",
+    "summaryField": "firstParagraph",
+    "summarySkipPattern": "^Did you know search engines",
+    "allowedHosts": [
+      "chalkbeat.org"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "{byline}, Chalkbeat ({url}). This story was originally published by Chalkbeat.",
+    "requireLink": true,
+    "license": {
+      "name": "CC BY-NC-ND 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    },
+    "rules": [
+      "Do not edit or rewrite quoted Chalkbeat text; quote it exactly or summarize it in your own words.",
+      "Do not reuse photos, illustrations or other media; the connector serves text only."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "full",
+      "maxWords": 8000,
+      "maxQuoteWords": 100
+    },
+    "subscriber": {
+      "body": "full",
+      "maxWords": 8000,
+      "maxQuoteWords": 100
+    },
+    "subscribeUrl": "https://www.chalkbeat.org/",
+    "paywallMessage": "Everything here is free to read on {outlet}."
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 48,
+    "maxStories": 6,
+    "sections": [],
+    "style": "A calm, plain-spoken briefing. For each story, say in one or two sentences what Chalkbeat reported and why it matters, in your own words. Most important first."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

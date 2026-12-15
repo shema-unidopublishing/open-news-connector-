@@ -1,0 +1,70 @@
+{
+  "publisher": {
+    "id": "kff-health-news",
+    "name": "KFF Health News",
+    "homepage": "https://kffhealthnews.org/",
+    "description": "KFF Health News is a national newsroom covering health issues and health policy. Its stories are licensed CC BY-NC-ND 4.0. This connector is not affiliated with or endorsed by KFF Health News.",
+    "brandColor": "#00558c"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://kffhealthnews.org/feed/"
+    ],
+    "maxPages": 1,
+    "bodyField": "content",
+    "summaryField": "description",
+    "allowedHosts": [
+      "kffhealthnews.org"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "{byline}, KFF Health News ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "CC BY-NC-ND 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    },
+    "rules": [
+      "Do not edit or rewrite quoted KFF Health News text; quote it exactly or summarize it in your own words.",
+      "Only the headline and the publisher's summary are available here; send readers to the link for the full story.",
+      "Do not reuse photos, illustrations or other media; the connector serves text only."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 25
+    },
+    "subscriber": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 25
+    },
+    "subscribeUrl": "https://kffhealthnews.org/",
+    "paywallMessage": "Everything here is free to read on {outlet}.",
+    "licenseCap": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 25
+    }
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 48,
+    "maxStories": 6,
+    "sections": [],
+    "style": "A calm, plain-spoken briefing. For each story, say in one or two sentences what KFF Health News reported and why it matters, in your own words. Most important first."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

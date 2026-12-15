@@ -1,0 +1,73 @@
+{
+  "publisher": {
+    "id": "example-gazette",
+    "name": "The Example Gazette",
+    "homepage": "https://www.example.com/",
+    "description": "The Example Gazette is a (fictional) regional daily covering politics, business and local news.",
+    "brandColor": "#0b4f8a"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.example.com/feeds/all.xml?page={page}"
+    ],
+    "maxPages": 5,
+    "bodyField": "content",
+    "summaryField": "description",
+    "allowedHosts": [
+      "example.com"
+    ],
+    "cacheSeconds": 300
+  },
+  "attribution": {
+    "creditLine": "{byline}, The Example Gazette",
+    "requireLink": true,
+    "rules": [
+      "Do not reproduce more than one paragraph of any article in a single answer."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "excerpt",
+      "maxWords": 80,
+      "maxQuoteWords": 25
+    },
+    "subscriber": {
+      "body": "full",
+      "maxWords": 3000,
+      "maxQuoteWords": 100
+    },
+    "subscribeUrl": "https://www.example.com/subscribe?source=ai-assistant",
+    "paywallMessage": "This story is for {outlet} subscribers. Subscribe to read it in full here and on our site."
+  },
+  "entitlements": {
+    "type": "webhook",
+    "url": "https://accounts.example.com/api/ai-entitlement",
+    "secretEnv": "ENTITLEMENT_WEBHOOK_SECRET",
+    "cacheSeconds": 300
+  },
+  "brief": {
+    "title": "The {outlet} Morning Brief",
+    "sinceHours": 24,
+    "maxStories": 8,
+    "sections": [
+      {
+        "title": "Politics",
+        "topic": "politics"
+      },
+      {
+        "title": "Business",
+        "topic": "business"
+      },
+      {
+        "title": "Local",
+        "topic": "local"
+      }
+    ],
+    "style": "Brisk and friendly, like a colleague catching you up over coffee. One sentence per story, two at most."
+  },
+  "metering": {
+    "publicStats": false,
+    "trackClicks": true
+  }
+}

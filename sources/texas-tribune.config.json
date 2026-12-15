@@ -1,0 +1,82 @@
+{
+  "publisher": {
+    "id": "texas-tribune",
+    "name": "The Texas Tribune",
+    "homepage": "https://www.texastribune.org/",
+    "description": "The Texas Tribune is a nonprofit newsroom covering Texas politics and policy. It invites free republishing of its own staff stories under its republishing guidelines. This connector is not affiliated with or endorsed by The Texas Tribune.",
+    "brandColor": "#ffc200"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://feeds.texastribune.org/feeds/main/"
+    ],
+    "maxPages": 1,
+    "bodyField": "content",
+    "summaryField": "description",
+    "allowedHosts": [
+      "texastribune.org"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)",
+    "bodyOnlyFor": {
+      "requireAuthor": true,
+      "excludeAuthorPattern": "^\\s*by\\s|,|\\b(news|press|report|bridge|journal|times|post|herald|associated|media|radio|public|tribune|magazine)\\b"
+    },
+    "bodyFrom": {
+      "urlTemplate": "https://www.texastribune.org/wp-json/wp/v2/posts/{id}?_fields=content",
+      "idPattern": "[?&]p=(\\d+)",
+      "htmlPath": "content.rendered",
+      "dropParagraphPattern": "^(subscribe to|sign up for)\\b",
+      "maxItems": 20
+    }
+  },
+  "attribution": {
+    "creditLine": "{byline}, The Texas Tribune ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "Texas Tribune republishing guidelines",
+      "url": "https://www.texastribune.org/republishing-guidelines/"
+    },
+    "rules": [
+      "Credit the reporter and The Texas Tribune and link to the story.",
+      "Do not change the meaning of quoted Texas Tribune text; quote it exactly or summarize it in your own words.",
+      "Full text is served only for the Tribune's own staff stories. Partner stories come with the headline, the Tribune's summary and a link; credit the outlet named in the byline as well.",
+      "Do not reuse photos, illustrations or other media; the connector serves text only."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "full",
+      "maxWords": 8000,
+      "maxQuoteWords": 100
+    },
+    "subscriber": {
+      "body": "full",
+      "maxWords": 8000,
+      "maxQuoteWords": 100
+    },
+    "subscribeUrl": "https://www.texastribune.org/",
+    "paywallMessage": "Everything here is free to read on {outlet}.",
+    "licenseCap": {
+      "body": "full",
+      "maxWords": 8000,
+      "maxQuoteWords": 100
+    }
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 48,
+    "maxStories": 6,
+    "sections": [],
+    "style": "A calm, plain-spoken briefing. For each story, say in one or two sentences what The Texas Tribune reported and why it matters, in your own words. Most important first."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

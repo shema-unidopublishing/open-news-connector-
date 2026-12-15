@@ -1,0 +1,72 @@
+{
+  "publisher": {
+    "id": "boj",
+    "name": "Bank of Japan",
+    "homepage": "https://www.boj.or.jp/en/",
+    "description": "Headlines and links to new releases on the Bank of Japan's English site, including monetary policy statements, the Tankan survey and statistics. This connector is not affiliated with or endorsed by the Bank of Japan.",
+    "brandColor": "#00467f"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.boj.or.jp/en/rss/whatsnew.xml"
+    ],
+    "maxPages": 1,
+    "bodyField": "description",
+    "summaryField": "description",
+    "allowedHosts": [
+      "www.boj.or.jp"
+    ],
+    "upgradeHttpLinks": true,
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "Source: Bank of Japan ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "Bank of Japan copyright terms: non-commercial reproduction with credit",
+      "url": "https://www.boj.or.jp/en/about/copyright.htm"
+    },
+    "rules": [
+      "Credit the Bank of Japan as the source and link to the release.",
+      "Give Bank of Japan titles as they are, and never present your own summary as the Bank's words.",
+      "The feed carries only titles and dates, so do not describe what a release says beyond its title; send the reader to the link.",
+      "Do not give investment advice or predict market moves based on these releases."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    },
+    "subscriber": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    },
+    "subscribeUrl": "https://www.boj.or.jp/en/",
+    "paywallMessage": "Everything here is free to read on {outlet}.",
+    "licenseCap": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    }
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 72,
+    "maxStories": 6,
+    "sections": [],
+    "style": "List what the Bank of Japan released, by title and date, with links. Do not describe contents beyond the titles, predict market moves or give investment advice."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "checked": "2026-12-14",
+  "root": {
+    "id": "propublica",
+    "kind": "news",
+    "name": "ProPublica",
+    "license": "CC BY-NC-ND 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/3.0/us/",
+    "termsUrl": "https://www.propublica.org/steal-our-stories",
+    "conditions": [
+      "Credit ProPublica and the byline with a link",
+      "No edits",
+      "Non-commercial",
+      "Photos are not covered"
+    ],
+    "limits": "Opening 250 words for signed-in readers; quotes up to 75 words",
+    "checked": "2026-12-14",
+    "config": "../publisher.config.json"
+  },
+  "sources": [
+    {
+      "id": "mongabay",
+      "kind": "news",
+      "name": "Mongabay",
+      "license": "CC BY-ND 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "termsUrl": "https://news.mongabay.com/copyright/creative-commons/",
+      "conditions": [
+        "Credit the author and Mongabay and link to the article",
+        "No changes beyond time, place or style references",
+        "No paywall or sign-up wall in front of the stories",
+        "Stories may not be sold on their own",
+        "Photos are not covered"
+      ],
+      "limits": "Full text, unedited; quotes up to 100 words; open to every reader",
+      "checked": "2026-12-14",
+      "config": "mongabay.config.json"
+    },
+    {
+      "id": "stateline",
+      "kind": "news",
+      "name": "Stateline",
+      "license": "CC BY-NC-ND 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "termsUrl": "https://stateline.org/republishing-guidelines/",
+      "conditions": [
+        "Credit Stateline and the author with a link",
+        "Editing for style or length is allowed",
+        "No paywall, and no selling the stories",
+        "Non-commercial: a commercial deployment needs Stateline's permission"
+      ],
+      "limits": "Full text; quotes up to 100 words; open to every reader",
+      "checked": "2026-12-14",
+      "config": "stateline.config.json"
+    },
+    {
+      "id": "kff-health-news",
+      "kind": "news",
+      "name": "KFF Health News",
+      "license": "CC BY-NC-ND 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "termsUrl": "https://kffhealthnews.org/Syndication.aspx",
+      "conditions": [
+        "Credit the reporter and KFF Health News and keep the links",
+        "Shortening or editing needs KFF Health News's permission, so no excerpts are served",
+        "RSS ingestion is offered by the publisher",
+        "Non-commercial: a commercial deployment needs permission"
+      ],
+      "limits": "Headline, the publisher's own summary and a link; no body text",
+      "checked": "2026-12-14",
+      "config": "kff-health-news.config.json"
+    },
+    {
+      "id": "chalkbeat",
+      "kind": "news",
+      "name": "Chalkbeat",
+      "license": "CC BY-NC-ND 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "termsUrl": "https://www.chalkbeat.org/pages/republishing/",
+      "conditions": [
+        "Byline as 'by Name, Chalkbeat' with a link to the original",
+        "No edits beyond time, place or style references",
+        "Photos and other third-party media are not covered",
+        "Non-commercial: a commercial deployment needs permission"
+      ],
+      "limits": "Full text, unedited; quotes up to 100 words",
+      "checked": "2026-12-14",
+      "config": "chalkbeat.config.json"
+    },
+    {
+      "id": "texas-tribune",
+      "kind": "news",
+      "name": "The Texas Tribune",
+      "license": "Texas Tribune republishing guidelines",
+      "licenseUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "termsUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "conditions": [
+        "Credit the reporter and The Texas Tribune and link to the story",
+        "Don't sell the story",
+        "Stories by the Tribune's partners are not covered, so they get the headline, summary and link only",
+        "Photos only with their original story; the connector serves text only"
+      ],
+      "limits": "Full text of the Tribune's own staff stories; partner stories get the headline, summary and link; quotes up to 100 words",
+      "checked": "2026-12-15",
+      "config": "texas-tribune.config.json"
+    },
+    {
+      "id": "federal-reserve",
+      "kind": "public-markets",
+      "name": "Federal Reserve Board",
+      "license": "Public domain (U.S. government work)",
+      "licenseUrl": "https://www.federalreserve.gov/disclaimer.htm",
+      "termsUrl": "https://www.federalreserve.gov/disclaimer.htm",
+      "conditions": [
+        "Public domain; the Board asks to be cited",
+        "Third-party material, seals and logos are excluded",
+        "The feed gives headlines and links only"
+      ],
+      "limits": "Headlines and links; anything in the feed may be quoted",
+      "checked": "2026-12-14",
+      "config": "federal-reserve.config.json"
+    },
+    {
+      "id": "sec",
+      "kind": "public-markets",
+      "name": "U.S. Securities and Exchange Commission",
+      "license": "Public domain (U.S. government work)",
+      "licenseUrl": "https://www.sec.gov/files/about/webmaster-faq.htm",
+      "termsUrl": "https://www.sec.gov/files/about/webmaster-faq.htm",
+      "conditions": [
+        "Government-created content and EDGAR filings are free to reuse",
+        "Stock photos are excluded",
+        "The feed gives short summaries"
+      ],
+      "limits": "Summaries and links; anything in the feed may be quoted",
+      "checked": "2026-12-14",
+      "config": "sec.config.json"
+    },
+    {
+      "id": "bls",
+      "kind": "public-markets",
+      "name": "U.S. Bureau of Labor Statistics",
+      "license": "Public domain (U.S. government work)",
+      "licenseUrl": "https://www.bls.gov/opub/copyright-information.htm",
+      "termsUrl": "https://www.bls.gov/opub/copyright-information.htm",
+      "conditions": [
+        "Public domain; BLS asks to be cited",
+        "Photos that were copyrighted before are excluded",
+        "The latest-releases feed is short (often one item)"
+      ],
+      "limits": "Summaries and links; anything in the feed may be quoted",
+      "checked": "2026-12-14",
+      "config": "bls.config.json"
+    },
+    {
+      "id": "cftc",
+      "kind": "public-markets",
+      "name": "Commodity Futures Trading Commission",
+      "license": "Public domain (U.S. government work)",
+      "licenseUrl": "https://www.cftc.gov/WebPolicy/index.htm",
+      "termsUrl": "https://www.cftc.gov/WebPolicy/index.htm",
+      "conditions": [
+        "Government information on the site is public domain; credit is asked",
+        "The feed gives headlines and links only"
+      ],
+      "limits": "Headlines and links",
+      "checked": "2026-12-14",
+      "config": "cftc.config.json"
+    },
+    {
+      "id": "ecb",
+      "kind": "public-markets",
+      "name": "European Central Bank",
+      "license": "ECB copyright notice: free reuse with credit",
+      "licenseUrl": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html",
+      "termsUrl": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html",
+      "conditions": [
+        "Reuse is free if the source is cited and the content shown accurately",
+        "Say so when content is changed",
+        "Papers with named authors and interviews in other outlets need separate permission, so only headlines are served",
+        "The feed gives headlines and links only"
+      ],
+      "limits": "Headlines and links only",
+      "checked": "2026-12-14",
+      "config": "ecb.config.json"
+    },
+    {
+      "id": "bank-of-canada",
+      "kind": "public-markets",
+      "name": "Bank of Canada",
+      "license": "Bank of Canada terms of use: free reuse with credit",
+      "licenseUrl": "https://www.bankofcanada.ca/terms/",
+      "termsUrl": "https://www.bankofcanada.ca/terms/",
+      "conditions": [
+        "Free to use, copy and distribute with attribution",
+        "Say so when content is changed, and keep it accurate",
+        "No suggestion of endorsement; logos and banknote images are excluded",
+        "The feed gives short summaries"
+      ],
+      "limits": "Summaries and links",
+      "checked": "2026-12-14",
+      "config": "bank-of-canada.config.json"
+    },
+    {
+      "id": "rba",
+      "kind": "public-markets",
+      "name": "Reserve Bank of Australia",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "termsUrl": "https://www.rba.gov.au/copyright/",
+      "conditions": [
+        "Credit as 'Source: Reserve Bank of Australia' with the year",
+        "Logo, third-party material, cash rate and financial data tables and most multimedia are excluded",
+        "The feed is short (often one item)"
+      ],
+      "limits": "Summaries and links",
+      "checked": "2026-12-14",
+      "config": "rba.config.json"
+    },
+    {
+      "id": "bis",
+      "kind": "public-markets",
+      "name": "Bank for International Settlements",
+      "license": "BIS terms: non-commercial extracts with credit",
+      "licenseUrl": "https://www.bis.org/terms_conditions.htm",
+      "termsUrl": "https://www.bis.org/terms_conditions.htm",
+      "conditions": [
+        "Non-commercial redistribution only; commercial use needs permission",
+        "Extracts of at most 400 words and 10% of a publication, with the BIS cited",
+        "The feed gives short summaries"
+      ],
+      "limits": "Short extracts only (40 words), quotes up to 40 words",
+      "checked": "2026-12-14",
+      "config": "bis.config.json"
+    },
+    {
+      "id": "boj",
+      "kind": "public-markets",
+      "name": "Bank of Japan",
+      "license": "Bank of Japan copyright terms: non-commercial reproduction with credit",
+      "licenseUrl": "https://www.boj.or.jp/en/about/copyright.htm",
+      "termsUrl": "https://www.boj.or.jp/en/about/copyright.htm",
+      "conditions": [
+        "Reproduction allowed with the Bank of Japan credited as the source",
+        "Commercial use, images and marked materials need permission first",
+        "No alteration of the Bank's content",
+        "The feed gives titles and dates only, no text"
+      ],
+      "limits": "Headlines and links only",
+      "checked": "2026-12-15",
+      "config": "boj.config.json"
+    },
+    {
+      "id": "snb",
+      "kind": "public-markets",
+      "name": "Swiss National Bank",
+      "license": "Swiss National Bank copyright terms: non-commercial use with the source credited",
+      "licenseUrl": "https://www.snb.ch/en/srv/disclaimer_copyright",
+      "termsUrl": "https://www.snb.ch/en/srv/disclaimer_copyright",
+      "conditions": [
+        "Non-commercial use allowed with the source referenced",
+        "Use must fit the purpose of the information",
+        "Links must not suggest a business or other connection with the Bank",
+        "The feeds give titles and dates only, no text"
+      ],
+      "limits": "Headlines and links only",
+      "checked": "2026-12-15",
+      "config": "snb.config.json"
+    }
+  ]
+}

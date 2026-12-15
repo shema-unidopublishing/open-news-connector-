@@ -1,0 +1,64 @@
+{
+  "publisher": {
+    "id": "federal-reserve",
+    "name": "Federal Reserve Board",
+    "homepage": "https://www.federalreserve.gov/",
+    "description": "Press releases from the Board of Governors of the Federal Reserve System, including monetary policy statements. This connector is not affiliated with or endorsed by Federal Reserve Board.",
+    "brandColor": "#0b3d6e"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.federalreserve.gov/feeds/press_all.xml"
+    ],
+    "maxPages": 1,
+    "bodyField": "description",
+    "summaryField": "description",
+    "allowedHosts": [
+      "federalreserve.gov"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "Source: Board of Governors of the Federal Reserve System ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "Public domain (U.S. government work)",
+      "url": "https://www.federalreserve.gov/disclaimer.htm"
+    },
+    "rules": [
+      "Do not suggest that Federal Reserve Board endorses you, the reader or any product.",
+      "Do not give investment advice or predict market moves based on these releases."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "full",
+      "maxWords": 3000,
+      "maxQuoteWords": 150
+    },
+    "subscriber": {
+      "body": "full",
+      "maxWords": 3000,
+      "maxQuoteWords": 150
+    },
+    "subscribeUrl": "https://www.federalreserve.gov/",
+    "paywallMessage": "Everything here is free to read on {outlet}."
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 72,
+    "maxStories": 6,
+    "sections": [],
+    "style": "A plain summary of today's official releases. Say what was announced, by whom and when, in your own words. Do not predict market moves or give investment advice."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

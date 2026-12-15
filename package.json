@@ -1,0 +1,26 @@
+{
+  "name": "publisher-news-connector",
+  "version": "0.1.0",
+  "description": "A reusable MCP connector that lets any news publisher serve its journalism to Claude and ChatGPT with its own rules: subscriber checks, attribution, quote limits and usage metering.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node --import tsx scripts/build.ts",
+    "dev": "node --import tsx src/node.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

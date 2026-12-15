@@ -1,0 +1,29 @@
+# Cloudflare Workers deployment. `npm run deploy` builds dist/worker.js from
+# publisher.config.json (or CONFIG=path/to/config.json) and uploads it.
+name = "news-connector"
+main = "dist/worker.js"
+compatibility_date = "2025-12-01"
+no_bundle = true
+
+[build]
+command = "npm run build"
+
+[observability]
+enabled = true
+
+# Optional: durable usage metering. Without this binding, usage is kept in
+# memory and in the Worker logs only.
+# Create it with: npx wrangler d1 create news-connector-meter
+[[d1_databases]]
+binding = "METER_DB"
+database_name = "news-connector-meter"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# Secrets (set with `npx wrangler secret put NAME`):
+#   LINK_SIGNING_SECRET          required when metering.trackClicks is true
+#   ENTITLEMENT_WEBHOOK_SECRET   required for "webhook" entitlements
+#   STATS_TOKEN                  optional: lets you read /stats when publicStats is false
+#   SETUP_MASTER_KEY             optional: turns on the hosted /setup page (32+ characters; needs METER_DB)
+#   SIGNIN_SECRET                required for "signin" entitlements (signs the connector's own tokens)
+#   SIGNIN_CLIENT_SECRET, PIANO_CLIENT_SECRET, PIANO_API_TOKEN, GHOST_ADMIN_KEY,
+#   BEEHIIV_API_KEY, RESEND_API_KEY, SUBSCRIBER_EMAILS   as your sign-in plug-in needs

@@ -1,0 +1,65 @@
+{
+  "publisher": {
+    "id": "bank-of-canada",
+    "name": "Bank of Canada",
+    "homepage": "https://www.bankofcanada.ca/",
+    "description": "Press releases from the Bank of Canada, including interest rate announcements. This connector is not affiliated with or endorsed by Bank of Canada.",
+    "brandColor": "#a6192e"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.bankofcanada.ca/content_type/press-releases/feed/"
+    ],
+    "maxPages": 1,
+    "bodyField": "description",
+    "summaryField": "description",
+    "allowedHosts": [
+      "bankofcanada.ca"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "Source: Bank of Canada ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "Bank of Canada terms of use: free reuse with credit",
+      "url": "https://www.bankofcanada.ca/terms/"
+    },
+    "rules": [
+      "Keep Bank of Canada material accurate, and say so if you change it.",
+      "Do not suggest that Bank of Canada endorses you, the reader or any product.",
+      "Do not give investment advice or predict market moves based on these releases."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "full",
+      "maxWords": 3000,
+      "maxQuoteWords": 150
+    },
+    "subscriber": {
+      "body": "full",
+      "maxWords": 3000,
+      "maxQuoteWords": 150
+    },
+    "subscribeUrl": "https://www.bankofcanada.ca/",
+    "paywallMessage": "Everything here is free to read on {outlet}."
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 72,
+    "maxStories": 6,
+    "sections": [],
+    "style": "A plain summary of today's official releases. Say what was announced, by whom and when, in your own words. Do not predict market moves or give investment advice."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

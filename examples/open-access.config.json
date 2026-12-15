@@ -1,0 +1,51 @@
+{
+  "publisher": {
+    "id": "example-open-review",
+    "name": "Example Open Review",
+    "homepage": "https://review.example.net/",
+    "description": "Example Open Review is a (fictional) open-access magazine. Everything is free to read; it asks only for credit and a link.",
+    "brandColor": "#2d6a4f"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://review.example.net/feed.atom"
+    ],
+    "allowedHosts": [
+      "review.example.net"
+    ]
+  },
+  "attribution": {
+    "creditLine": "{byline}, Example Open Review ({url})",
+    "requireLink": true,
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rules": []
+  },
+  "access": {
+    "anonymous": {
+      "body": "full",
+      "maxWords": 6000,
+      "maxQuoteWords": 150
+    },
+    "subscriber": {
+      "body": "full",
+      "maxWords": 6000,
+      "maxQuoteWords": 150
+    },
+    "subscribeUrl": "https://review.example.net/newsletter",
+    "paywallMessage": "Everything on {outlet} is free."
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "enabled": false
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

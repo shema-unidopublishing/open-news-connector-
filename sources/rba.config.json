@@ -1,0 +1,65 @@
+{
+  "publisher": {
+    "id": "rba",
+    "name": "Reserve Bank of Australia",
+    "homepage": "https://www.rba.gov.au/",
+    "description": "Media releases from the Reserve Bank of Australia, including cash rate decisions. This connector is not affiliated with or endorsed by Reserve Bank of Australia.",
+    "brandColor": "#1d3b6e"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.rba.gov.au/rss/rss-cb-media-releases.xml"
+    ],
+    "maxPages": 1,
+    "bodyField": "description",
+    "summaryField": "description",
+    "allowedHosts": [
+      "rba.gov.au"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "Source: Reserve Bank of Australia ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rules": [
+      "Give the credit as 'Source: Reserve Bank of Australia' followed by the year of the release.",
+      "Do not suggest that Reserve Bank of Australia endorses you, the reader or any product.",
+      "Do not give investment advice or predict market moves based on these releases."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "full",
+      "maxWords": 3000,
+      "maxQuoteWords": 150
+    },
+    "subscriber": {
+      "body": "full",
+      "maxWords": 3000,
+      "maxQuoteWords": 150
+    },
+    "subscribeUrl": "https://www.rba.gov.au/",
+    "paywallMessage": "Everything here is free to read on {outlet}."
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 72,
+    "maxStories": 6,
+    "sections": [],
+    "style": "A plain summary of today's official releases. Say what was announced, by whom and when, in your own words. Do not predict market moves or give investment advice."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

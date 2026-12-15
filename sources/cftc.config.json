@@ -1,0 +1,64 @@
+{
+  "publisher": {
+    "id": "cftc",
+    "name": "Commodity Futures Trading Commission",
+    "homepage": "https://www.cftc.gov/",
+    "description": "General press releases from the U.S. Commodity Futures Trading Commission, which regulates futures and derivatives markets. This connector is not affiliated with or endorsed by Commodity Futures Trading Commission.",
+    "brandColor": "#003366"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.cftc.gov/RSS/RSSGP/rssgp.xml"
+    ],
+    "maxPages": 1,
+    "bodyField": "description",
+    "summaryField": "description",
+    "allowedHosts": [
+      "cftc.gov"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "Source: U.S. Commodity Futures Trading Commission ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "Public domain (U.S. government work)",
+      "url": "https://www.cftc.gov/WebPolicy/index.htm"
+    },
+    "rules": [
+      "Do not suggest that Commodity Futures Trading Commission endorses you, the reader or any product.",
+      "Do not give investment advice or predict market moves based on these releases."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "full",
+      "maxWords": 3000,
+      "maxQuoteWords": 150
+    },
+    "subscriber": {
+      "body": "full",
+      "maxWords": 3000,
+      "maxQuoteWords": 150
+    },
+    "subscribeUrl": "https://www.cftc.gov/",
+    "paywallMessage": "Everything here is free to read on {outlet}."
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 72,
+    "maxStories": 6,
+    "sections": [],
+    "style": "A plain summary of today's official releases. Say what was announced, by whom and when, in your own words. Do not predict market moves or give investment advice."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

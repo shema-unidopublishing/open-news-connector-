@@ -1,0 +1,37 @@
+{
+  "publisher": {
+    "id": "example-tribune",
+    "name": "The Example Tribune",
+    "homepage": "https://news.example.org/",
+    "description": "The Example Tribune is a (fictional) national news site. Readers sign in with their Tribune account.",
+    "brandColor": "#8a1c1c"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": ["https://news.example.org/rss/latest", "https://news.example.org/rss/politics"],
+    "bodyField": "content",
+    "allowedHosts": ["news.example.org"]
+  },
+  "attribution": {
+    "creditLine": "{byline}, The Example Tribune",
+    "requireLink": true,
+    "rules": []
+  },
+  "access": {
+    "anonymous": { "body": "none", "maxWords": 0, "maxQuoteWords": 20 },
+    "subscriber": { "body": "full", "maxWords": 4000, "maxQuoteWords": 80 },
+    "subscribeUrl": "https://news.example.org/subscribe",
+    "paywallMessage": "Sign in with a {outlet} subscription to read this story here."
+  },
+  "entitlements": {
+    "type": "jwt",
+    "issuer": "https://login.example.org/",
+    "audience": "https://mcp.news.example.org/mcp",
+    "jwksUrl": "https://login.example.org/.well-known/jwks.json",
+    "claim": "entitlements",
+    "claimValue": "digital-subscriber",
+    "authorizationServer": "https://login.example.org/",
+    "signInRequired": true
+  },
+  "metering": { "publicStats": false, "trackClicks": true }
+}

@@ -1,0 +1,70 @@
+{
+  "publisher": {
+    "id": "ecb",
+    "name": "European Central Bank",
+    "homepage": "https://www.ecb.europa.eu/",
+    "description": "Press releases, speeches and interviews from the European Central Bank. This connector is not affiliated with or endorsed by European Central Bank.",
+    "brandColor": "#003299"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.ecb.europa.eu/rss/press.html"
+    ],
+    "maxPages": 1,
+    "bodyField": "description",
+    "summaryField": "description",
+    "allowedHosts": [
+      "ecb.europa.eu"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "Source: European Central Bank ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "ECB copyright notice: free reuse with credit",
+      "url": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html"
+    },
+    "rules": [
+      "Report ECB material accurately, and say so if you summarize or change it.",
+      "Do not suggest that European Central Bank endorses you, the reader or any product.",
+      "Do not give investment advice or predict market moves based on these releases."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 40
+    },
+    "subscriber": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 40
+    },
+    "subscribeUrl": "https://www.ecb.europa.eu/",
+    "paywallMessage": "Everything here is free to read on {outlet}.",
+    "licenseCap": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 40
+    }
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 72,
+    "maxStories": 6,
+    "sections": [],
+    "style": "A plain summary of today's official releases. Say what was announced, by whom and when, in your own words. Do not predict market moves or give investment advice."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

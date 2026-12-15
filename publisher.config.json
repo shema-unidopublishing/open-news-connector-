@@ -1,0 +1,73 @@
+{
+  "publisher": {
+    "id": "propublica-demo",
+    "name": "ProPublica",
+    "homepage": "https://www.propublica.org/",
+    "description": "ProPublica is an independent, nonprofit newsroom that produces investigative journalism in the public interest. This demo connector is not affiliated with or endorsed by ProPublica.",
+    "brandColor": "#1d1d1b"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.propublica.org/feeds/propublica/main"
+    ],
+    "maxPages": 3,
+    "bodyField": "content",
+    "summaryField": "firstParagraph",
+    "allowedHosts": [
+      "propublica.org"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (demo; non-commercial; links back to every story)"
+  },
+  "attribution": {
+    "creditLine": "{byline}, ProPublica. This story was originally published by ProPublica.",
+    "requireLink": true,
+    "license": {
+      "name": "CC BY-NC-ND 3.0",
+      "url": "https://creativecommons.org/licenses/by-nc-nd/3.0/us/"
+    },
+    "rules": [
+      "Do not edit or rewrite quoted ProPublica text; quote it exactly or summarize it in your own words.",
+      "Do not reuse ProPublica photos or illustrations."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 25
+    },
+    "subscriber": {
+      "body": "full",
+      "maxWords": 5000,
+      "maxQuoteWords": 75
+    },
+    "licenseCap": {
+      "body": "excerpt",
+      "maxWords": 250,
+      "maxQuoteWords": 75
+    },
+    "subscribeUrl": "https://www.propublica.org/newsletters/the-big-story",
+    "paywallMessage": "Readers who sign in get the opening of each story here. The full story is free on {outlet}."
+  },
+  "entitlements": {
+    "type": "demo-keys",
+    "keys": {
+      "demo-subscriber-7f3a9c": "subscriber"
+    }
+  },
+  "brief": {
+    "title": "Today from {outlet} (demo brief)",
+    "synthesisTitle": "Today in {outlet}: the big picture (demo)",
+    "sinceHours": 48,
+    "maxStories": 6,
+    "sections": [],
+    "style": "A calm, plain-spoken morning briefing. For each story, say in one or two sentences what ProPublica found and why it matters. Most important first.",
+    "intro": "Here's the latest investigative reporting from ProPublica."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

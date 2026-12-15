@@ -1,0 +1,65 @@
+{
+  "publisher": {
+    "id": "example-gazette-offline",
+    "name": "The Example Gazette",
+    "homepage": "https://www.example.com/",
+    "description": "Offline demo with three made-up Example Gazette stories. Use it to try the connector with no network access.",
+    "brandColor": "#0b4f8a"
+  },
+  "source": {
+    "type": "fixture",
+    "allowedHosts": ["example.com"],
+    "articles": [
+      {
+        "headline": "City council approves budget that shifts money from roads to parks",
+        "authors": ["Ana Ruiz"],
+        "published": "2026-12-10T14:00:00Z",
+        "url": "https://www.example.com/local/budget-parks",
+        "topics": ["Local", "Budget"],
+        "summary": "The council voted 7 to 2 to approve a budget that raises parks spending and trims the road repair fund.",
+        "paragraphs": [
+          "The council voted 7 to 2 on Tuesday night to approve a budget that raises spending on parks and cuts the road repair fund by a third.",
+          "Supporters said the city's parks had gone a decade without major investment. Opponents warned that potholes would multiply by spring.",
+          "The budget takes effect on January 1."
+        ]
+      },
+      {
+        "headline": "Regional hospital adds overnight clinic as flu cases climb",
+        "authors": ["Marcus Lee", "Priya Natarajan"],
+        "published": "2026-12-09T09:30:00Z",
+        "url": "https://www.example.com/health/overnight-clinic",
+        "topics": ["Health"],
+        "summary": "Mercy Regional will keep a walk-in clinic open overnight through February to ease pressure on its emergency room.",
+        "paragraphs": [
+          "Mercy Regional will keep a walk-in clinic open overnight through February to ease pressure on its emergency room, hospital officials said Monday.",
+          "Emergency room waits topped six hours twice last week, the hospital said."
+        ]
+      },
+      {
+        "headline": "Startups bet on small AI models that run on a phone",
+        "authors": ["Dana Okafor"],
+        "published": "2026-12-08T16:15:00Z",
+        "url": "https://www.example.com/business/small-ai-models",
+        "topics": ["Business", "Technology"],
+        "summary": "A wave of local startups is building AI features that work without a network connection.",
+        "paragraphs": [
+          "A wave of local startups is building AI features that work without a network connection, betting that privacy and speed will matter more than raw capability.",
+          "Investors put more than $40 million into such companies this year."
+        ]
+      }
+    ]
+  },
+  "attribution": {
+    "creditLine": "{byline}, The Example Gazette",
+    "requireLink": true,
+    "rules": []
+  },
+  "access": {
+    "anonymous": { "body": "excerpt", "maxWords": 30, "maxQuoteWords": 15 },
+    "subscriber": { "body": "full", "maxWords": 3000, "maxQuoteWords": 60 },
+    "subscribeUrl": "https://www.example.com/subscribe",
+    "paywallMessage": "This story is for {outlet} subscribers."
+  },
+  "entitlements": { "type": "demo-keys", "keys": { "demo-subscriber-key": "subscriber" } },
+  "metering": { "publicStats": true, "trackClicks": true }
+}
