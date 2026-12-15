@@ -83,10 +83,13 @@ test("/mcp is Open News Connector: one link over every live source, ids carry th
   );
   assert.equal(client.getServerVersion()?.title, "Open News Connector");
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ["daily_brief", "find_publishers", "get_article", "search_articles"]);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ["daily_brief", "find_publishers", "get_article", "policy_rates", "search_articles"]);
   for (const t of tools) assert.equal(t.annotations?.readOnlyHint, true);
   const { prompts } = await client.listPrompts();
   assert.ok(prompts.some((p) => p.name === "daily_briefing"));
+  const rates = await client.callTool({ name: "policy_rates", arguments: { countries: ["euro area"] } });
+  assert.notEqual(rates.isError, true);
+  assert.match((rates.content as Array<{ text: string }>)[0].text, /Central bank policy rates, as of/);
   const res = await client.callTool({ name: "search_articles", arguments: { query: "school air", sources: ["Example Gazette"] } });
   const hit = (res.structuredContent as { results: Array<{ id: string; headline: string; outlet: string }> }).results[0];
   assert.equal(hit.headline, "School Air Filters Sat Unused for Two Years");

@@ -29,6 +29,7 @@ import type { Directory } from "./directory.js";
 import { docsPage, previewPage, privacyPage, supportPage } from "./ui/legal.js";
 import { OPEN_NEWS_NAME, createCombined } from "./combined.js";
 import { VERSION } from "./app.js";
+import { RatesService } from "./rates.js";
 
 type Env = Record<string, unknown> & { METER_DB?: D1Like };
 type App = ReturnType<typeof createApp>;
@@ -36,6 +37,7 @@ type App = ReturnType<typeof createApp>;
 let app: App | undefined;
 let proApp: App | undefined;
 let combined: ReturnType<typeof createCombined> | undefined;
+const RATES = new RatesService();
 
 /** The main publisher on its own (ProPublica: /s/propublica/mcp), now that /mcp covers every live source. */
 const MAIN_ID = config.publisher.id.replace(/-demo$/, "");
@@ -206,6 +208,14 @@ export default {
     if (catalog.entries.length && /^\/sources\/?$/.test(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
       return sourcesDirectory(request, url.origin);
     }
+    if (/^\/rates(\.json)?\/?$/.test(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
+      try {
+        return new Response(JSON.stringify(await RATES.get(), null, 2), { headers: { "content-type": "application/json", "cache-control": "public, max-age=300", ...CORS } });
+      } catch (e) {
+        console.error(JSON.stringify({ error: (e as Error).message, path: "/rates" }));
+        return new Response(JSON.stringify({ error: "rates_unavailable" }), { status: 502, headers: { "content-type": "application/json", ...CORS } });
+      }
+    }
     const root = mainApp(env);
     if (url.pathname.replace(/\/+$/, "") === "/mcp") {
       combined ??= createCombined({
@@ -217,13 +227,14 @@ export default {
         directory: DIRECTORY,
         env: strings(env),
         version: VERSION,
+        rates: RATES,
       });
       return combined.handleMcp(request, url.origin);
     }
     if (url.pathname === "/" && (request.method === "GET" || request.method === "HEAD")) {
       if ((request.headers.get("accept") ?? "").includes("text/html")) return docsPage(url.origin, DOCS_SOURCES);
       return new Response(
-        JSON.stringify({ name: OPEN_NEWS_NAME, mcp: `${url.origin}/mcp`, docs: `${url.origin}/docs`, sources: `${url.origin}/sources`, tools: ["search_articles", "get_article", "daily_brief", "find_publishers"] }, null, 2),
+        JSON.stringify({ name: OPEN_NEWS_NAME, mcp: `${url.origin}/mcp`, docs: `${url.origin}/docs`, sources: `${url.origin}/sources`, tools: ["search_articles", "get_article", "daily_brief", "policy_rates", "find_publishers"], rates: `${url.origin}/rates` }, null, 2),
         { headers: { "content-type": "application/json", ...CORS } },
       );
     }

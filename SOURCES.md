@@ -70,6 +70,24 @@ Terms pages: [Federal Reserve](https://www.federalreserve.gov/disclaimer.htm),
 Every public source also tells the assistant not to imply endorsement and not
 to give investment advice or predict market moves from the releases.
 
+## Rates data (policy_rates)
+
+The policy_rates tool gives current central bank policy rates, when each last
+changed, and a few reference rates. Figures only, no investment advice.
+
+| Data | Source | Terms |
+|---|---|---|
+| Policy rates for about forty central banks (base, updated weekly) | BIS, Central bank policy rates | [BIS terms](https://data.bis.org/help/legal): free use with BIS cited, no endorsement implied |
+| United States target range, SOFR, EFFR, OBFR, TGCR, BGCR (same day) | Federal Reserve Bank of New York | [Terms of use](https://www.newyorkfed.org/privacy/termsofuse): reference rate notice and no-affiliation disclaimer required, plus the DTCC notice for SOFR and BGCR |
+| Euro area deposit facility, main refinancing and marginal lending rates (same day) | ECB Data Portal | [ECB reuse policy](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html): "Source: ECB statistics.", data unmodified |
+| Canada target for the overnight rate (same day) | Bank of Canada Valet | [Terms](https://www.bankofcanada.ca/terms/): attribution, no endorsement, data is free |
+| Norway policy rate (same day) | Norges Bank data | [Disclaimer](https://www.norges-bank.no/en/disclaimer/): Norges Bank quoted as source, no changes |
+| Sweden policy rate (same day) | Sveriges Riksbank SWEA | [Open data](https://www.riksbank.se/en-gb/about-the-riksbank/about-the-website/open-data--information-available-for-re-use/): "Source: Sveriges Riksbank", no partnership implied |
+| Mexico target rate, TIIE 28, CETES 28, bank funding rate (same day) | Banco de México data feeds | [Usage policy](https://www.banxico.org.mx/footer-en/disclaimer-usage-policies-ban.html): source stated with a link to banxico.org.mx |
+
+Every answer carries the notices these terms ask for. A source that can't be
+reached is skipped and named, and the BIS figure stands in.
+
 ## Allowed, but not added yet
 
 Their terms allow this use, but there was no feed the connector could read.
@@ -80,7 +98,7 @@ Their terms allow this use, but there was no feed the connector could read.
 - **UK Office for National Statistics** (Open Government Licence 3.0): the release feed could not be read as a feed.
 - **Federal Reserve Bank of New York** (press releases may be reused; Liberty Street Economics needs a separate license): no press feed found.
 - **Banco Central do Brasil** (reproduction allowed with the source cited; logo not allowed): its site refuses requests from the connector's host (HTTP 403), though the feeds are public.
-- **Banco de México** (reuse allowed with credit): its feeds cover data series only, with no news or press release feed.
+- **Banco de México** (reuse allowed with credit): its feeds cover data series only, with no news or press release feed. Its rate feeds are used by policy_rates.
 - **Central Bank of the Republic of Türkiye** (non-commercial use allowed): its feed uses a date and link format the connector can't read yet.
 
 ## Skipped, and why

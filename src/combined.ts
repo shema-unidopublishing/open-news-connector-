@@ -21,6 +21,7 @@ import { Policy, renderArticleForModel, type SearchHit } from "./policy.js";
 import { searchScored } from "./search.js";
 import { CARD_HTML, CARD_URI } from "./ui/card.js";
 import { CARDS_TITLE, renderCardsForModel } from "./cards.js";
+import { RatesService, filterRows, recentMoves, renderMovesForBrief, renderRatesForModel } from "./rates.js";
 
 export const OPEN_NEWS_NAME = "Open News Connector";
 
@@ -42,6 +43,8 @@ export interface CombinedDeps {
   fetch?: typeof fetch;
   now?: () => number;
   version: string;
+  /** Central bank policy rates for policy_rates and the briefing (one is made if not given). */
+  rates?: RatesService;
 }
 
 export type CombinedHit = SearchHit & { outlet: string; source: string; creditLine: string };
@@ -74,7 +77,7 @@ function instructions(members: Member[]): string {
     `This connector searches journalism and official releases from ${members.length} sources whose licenses allow this use: ` +
       `newsrooms (${news.join(", ")})${pub.length ? ` and public sources (${pub.join(", ")})` : ""}. None of them is affiliated with or endorses it.`,
     `Use search_articles to find coverage, get_article for the text this reader may see, and daily_brief for a roundup or "what's new". ` +
-      `Pass sources to limit a call to named outlets. ` +
+      `Pass sources to limit a call to named outlets. Use policy_rates for central bank policy rates and recent rate moves. ` +
       `When the reader asks for a briefing, call daily_brief (its default is the five-card briefing) and write it exactly as the rules it returns describe: five synthesized storylines, each with Key People, Key Numbers, questions to ask next and its sources.`,
     `Each result names its outlet. Whenever you use a story, name that outlet and the byline and include the link the tool returns. ` +
       `Follow each story's own quote limit and usage rules; they differ by outlet. Never present an excerpt as a full article or guess at text you were not given.`,
@@ -88,6 +91,16 @@ export function createCombined(deps: CombinedDeps) {
   const byId = new Map(members.map((m) => [m.id, m]));
   const entitlements = new Map(members.map((m) => [m.id, new EntitlementService(m.cfg.entitlements, { env, fetch: deps.fetch, now })]));
   const linkSecret = env.LINK_SIGNING_SECRET;
+  const rates = deps.rates ?? new RatesService({ fetch: deps.fetch, now });
+  /** Recent rate moves for the briefing, given up on after a few seconds so the briefing is never held up. */
+  async function briefMoves(): Promise<string> {
+    try {
+      const snap = await Promise.race([rates.get(), new Promise<undefined>((r) => setTimeout(() => r(undefined), 4000))]);
+      return snap ? renderMovesForBrief(recentMoves(snap, 7, now()), snap) : "";
+    } catch {
+      return "";
+    }
+  }
   const sourceList = members.map((m) => `${m.id} (${m.cfg.publisher.name})`).join(", ");
 
   function pick(sources: string[] | undefined, fallback: (m: Member) => boolean = () => true): Member[] {
@@ -305,6 +318,7 @@ export function createCombined(deps: CombinedDeps) {
             await deps.meter.record({ type: "brief", at: at(), reader: main.readerHash, tier: main.tier, stories, topical: !!topic, format, client });
             let text = renderCardsForModel({ date: new Date(t).toISOString().slice(0, 10), windowHours: sinceHours, fellBackToLatest: fellBack, sections, maxQuoteWords: quote });
             if (down.length) text += `\n\nCouldn't reach ${down.join(", ")} just now, so they're missing from this briefing. Say so.`;
+            if (!topic) text += await briefMoves();
             return {
               content: [{ type: "text", text }],
               structuredContent: { title: CARDS_TITLE, format, date: new Date(t).toISOString().slice(0, 10), windowHours: sinceHours, fellBackToLatest: fellBack, maxQuoteWords: quote, sections, unavailable: down },
@@ -328,6 +342,56 @@ export function createCombined(deps: CombinedDeps) {
           let text = renderBriefForModel(view);
           if (down.length) text += `\n\nCouldn't reach ${down.join(", ")} just now, so they're missing from this brief. Say so.`;
           return { content: [{ type: "text", text }], structuredContent: { ...view, unavailable: down } as unknown as Record<string, unknown> };
+        },
+      })
+      .tool({
+        name: "policy_rates",
+        title: "Central bank policy rates",
+        description:
+          "Current central bank policy rates for about forty countries and the euro area, with the date each last changed, plus reference rates " +
+          "(SOFR and other New York Fed rates, the ECB's other two rates, and Mexico's TIIE 28, CETES 28 and bank funding rate). " +
+          "Based on the BIS policy rate dataset, topped up the same day from the New York Fed, ECB, Bank of Canada, Norges Bank, Sveriges Riksbank and Banco de México. " +
+          "Use it for questions about interest rates, repo rates, rate decisions or which central banks moved recently. " +
+          "Open News Connector is not affiliated with the New York Fed, the BIS or any central bank, and none of them endorses it.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            countries: {
+              type: "array",
+              items: { type: "string", maxLength: 60 },
+              maxItems: 50,
+              description: 'Optional: countries, ISO codes or central banks, such as ["United States", "euro area", "JP"]. Leave out for all.',
+            },
+            changed_within_days: { type: "integer", minimum: 1, maximum: 400, description: "Optional: only rates that changed in this many days." },
+            include_other: { type: "boolean", description: "Include the other reference rates (default true when no filter is given)." },
+          },
+          additionalProperties: false,
+        },
+        annotations: { title: "Central bank policy rates", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+        parse: (a) => {
+          const c = a.countries;
+          if (c !== undefined && (!Array.isArray(c) || c.length > 50 || !c.every((x) => typeof x === "string" && x.length <= 60))) {
+            throw new InvalidParams("countries must be a list of up to 50 names or codes");
+          }
+          const within = a.changed_within_days === undefined ? undefined : optInt(a, "changed_within_days", 1, 400, 7);
+          const io = a.include_other;
+          if (io !== undefined && typeof io !== "boolean") throw new InvalidParams("include_other must be true or false");
+          const filtered = (c && c.length > 0) || within !== undefined;
+          return { countries: c as string[] | undefined, within, includeOther: io ?? !filtered };
+        },
+        handler: async ({ countries, within, includeOther }) => {
+          const snap = await rates.get();
+          const { rows, unknown } = filterRows(snap.rows, countries, within, now());
+          let other = includeOther ? snap.other : [];
+          if (includeOther && countries?.length) {
+            const names = new Set(rows.map((r) => r.country));
+            other = other.filter((o) => names.has(o.country));
+          }
+          const text = renderRatesForModel(snap, rows, other, unknown);
+          return {
+            content: [{ type: "text", text }],
+            structuredContent: { asOf: snap.fetchedAt, rows, other, unavailable: snap.unavailable, notices: snap.notices, unknown },
+          };
         },
       })
       .prompt({
@@ -409,5 +473,5 @@ export function createCombined(deps: CombinedDeps) {
     }
   }
 
-  return { handleMcp };
+  return { handleMcp, rates };
 }
