@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "open-news-connector": {
+      "type": "http",
+      "url": "https://news.unidopublishing.com/mcp"
+    }
+  }
+}

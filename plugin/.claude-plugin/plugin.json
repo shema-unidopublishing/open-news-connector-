@@ -1,0 +1,23 @@
+{
+  "name": "unido-open-news",
+  "displayName": "Open News Connector",
+  "version": "1.0.0",
+  "description": "A five-card daily news briefing, central bank rate checks and cited news search in Claude, from public-interest newsrooms and public agencies through the Open News Connector.",
+  "author": {
+    "name": "Unido Publishing",
+    "email": "Shema@unidopublishing.com",
+    "url": "https://news.unidopublishing.com"
+  },
+  "homepage": "https://news.unidopublishing.com/docs",
+  "privacyPolicyUrl": "https://news.unidopublishing.com/privacy",
+  "license": "MIT",
+  "keywords": [
+    "news",
+    "briefing",
+    "journalism",
+    "central-banks",
+    "interest-rates",
+    "research"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}
