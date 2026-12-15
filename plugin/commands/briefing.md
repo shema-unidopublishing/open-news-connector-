@@ -3,4 +3,4 @@ description: Write today's five-card news briefing, with a Rate moves card when 
 argument-hint: "[optional topic]"
 ---
 
-Write my daily briefing using the daily-briefing skill. If I gave a topic, focus the briefing on it: $ARGUMENTS
+Write my daily briefing using the daily-briefing skill. If I gave a topic after the command, focus the briefing on it.
