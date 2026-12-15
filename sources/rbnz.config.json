@@ -1,0 +1,72 @@
+{
+  "publisher": {
+    "id": "rbnz",
+    "name": "Reserve Bank of New Zealand",
+    "homepage": "https://www.rbnz.govt.nz/",
+    "description": "Headlines and links to Reserve Bank of New Zealand news and Official Cash Rate decisions. This connector is not affiliated with or endorsed by the Reserve Bank of New Zealand.",
+    "brandColor": "#00335c"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.rbnz.govt.nz/feeds/news"
+    ],
+    "maxPages": 1,
+    "bodyField": "description",
+    "summaryField": "description",
+    "allowedHosts": [
+      "www.rbnz.govt.nz"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "RBNZ-Automated-Agent/UnidoPublishing/NewsConnectorHeadlines (+https://news.unidopublishing.com/sources)"
+  },
+  "attribution": {
+    "creditLine": "Source: Reserve Bank of New Zealand ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "Reserve Bank of New Zealand copyright: reproduction allowed with the Bank acknowledged as source and copyright owner",
+      "url": "https://www.rbnz.govt.nz/copyright"
+    },
+    "rules": [
+      "Credit the Reserve Bank of New Zealand as the source and copyright owner, and link to the release.",
+      "Give the Bank's titles as they are, and never present your own summary as the Bank's words.",
+      "Only titles and dates are served, so do not describe what a release says beyond its title; send the reader to the link.",
+      "Do not suggest any connection with or endorsement by the Bank.",
+      "Do not give investment advice or predict market moves based on these releases."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    },
+    "subscriber": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    },
+    "subscribeUrl": "https://www.rbnz.govt.nz/",
+    "paywallMessage": "Everything here is free to read on {outlet}.",
+    "licenseCap": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    }
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 72,
+    "maxStories": 6,
+    "sections": [],
+    "style": "List what Reserve Bank of New Zealand released, by title and date, with links. Do not describe contents beyond the titles, predict market moves or give investment advice."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

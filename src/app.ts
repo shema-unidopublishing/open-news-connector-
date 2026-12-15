@@ -380,6 +380,7 @@ export function createApp(cfg: PublisherConfig, deps: AppDeps = {}) {
           } catch (e) {
             sourceOk = false;
             sourceError = (e as Error).message;
+            console.error(JSON.stringify({ health_error: cfg.publisher.id, detail: sourceError.slice(0, 160) }));
           }
           return json({ ok: sourceOk, version: VERSION, publisher: cfg.publisher.id, articles, withBodyText, sourceError }, sourceOk ? 200 : 503);
         }

@@ -70,9 +70,12 @@ function strings(env: Env): Record<string, string> {
 
 const CORS = { "access-control-allow-origin": "*" };
 
+/** Sources whose terms do not allow their logo to be shown; the pages show initials instead. */
+const NO_LOGO = new Set<string>([]);
+
 const SITES = new Map<string, string>([
   [config.publisher.id, config.publisher.homepage],
-  ...catalog.entries.map((e) => [e.id, catalog.configs[e.id]?.publisher.homepage] as [string, string | undefined]).filter((x): x is [string, string] => !!x[1]),
+  ...catalog.entries.map((e) => [e.id, catalog.configs[e.id]?.publisher.homepage] as [string, string | undefined]).filter((x): x is [string, string] => !!x[1] && !NO_LOGO.has(x[0])),
   ...VENDOR_SITES.map((v) => [v.id, v.homepage] as [string, string]),
   ...WAITLIST.filter((w) => !!w.homepage).map((w) => [w.id, w.homepage] as [string, string]),
 ]);

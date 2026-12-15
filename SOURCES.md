@@ -1,7 +1,7 @@
 # Ready sources
 
 Every source here was added only after reading its own license or terms page
-(checked 14 December 2026). A source whose terms were silent or unclear about
+(checked 14 and 15 December 2026). A source whose terms were silent or unclear about
 this kind of reuse was left out, even if it is widely republished. The
 machine-readable list is `sources/catalog.json`; each source's rules are in
 `sources/<id>.config.json`, and the tests check that the two agree.
@@ -45,6 +45,12 @@ agencies. No commercial financial news.
 | Bank of Canada | Free reuse with credit | Short summaries | Attribute, keep accurate, say when changed, no endorsement; logos and banknotes excluded |
 | Reserve Bank of Australia | CC BY 4.0 | Short summaries (often one item) | "Source: Reserve Bank of Australia" with the year; data tables, logo and most media excluded |
 | Bank for International Settlements | Non-commercial extracts with credit | 40-word extracts | Extracts of at most 400 words and 10% of a publication; commercial use needs permission |
+| Bank of Japan | Non-commercial reproduction with credit | Headlines and links only | Credit the Bank; no changes; commercial use, images and marked materials need permission |
+| Swiss National Bank | Non-commercial use with the source credited | Headlines and links only | Reference the source; no suggestion of a business connection |
+| Reserve Bank of New Zealand | Reproduction allowed with credit | Headlines and links only | Acknowledge the Bank as source and copyright owner; reproduce accurately; at most 120 automated reads an hour |
+| Norges Bank | Copies allowed with credit, no changes | Headlines and links only | Quote Norges Bank as the source; no changes; no framing |
+| Sveriges Riksbank | Open data, free to reuse | Headlines and links only | State the Riksbank as the source, with the date; no suggestion of partnership |
+| Reserve Bank of India | Reproduction allowed with credit | Headlines and links only | Reproduce accurately and unchanged; acknowledge the RBI; no endorsement implied |
 
 Terms pages: [Federal Reserve](https://www.federalreserve.gov/disclaimer.htm),
 [SEC](https://www.sec.gov/files/about/webmaster-faq.htm),
@@ -53,7 +59,13 @@ Terms pages: [Federal Reserve](https://www.federalreserve.gov/disclaimer.htm),
 [ECB](https://www.ecb.europa.eu/home/disclaimer/html/index.en.html),
 [Bank of Canada](https://www.bankofcanada.ca/terms/),
 [RBA](https://www.rba.gov.au/copyright/),
-[BIS](https://www.bis.org/terms_conditions.htm).
+[BIS](https://www.bis.org/terms_conditions.htm),
+[Bank of Japan](https://www.boj.or.jp/en/about/copyright.htm),
+[Swiss National Bank](https://www.snb.ch/en/srv/disclaimer_copyright),
+[RBNZ](https://www.rbnz.govt.nz/copyright),
+[Norges Bank](https://www.norges-bank.no/en/disclaimer/),
+[Riksbank](https://www.riksbank.se/en-gb/about-the-riksbank/about-the-website/open-data--information-available-for-re-use/),
+[RBI](https://rbi.org.in/Scripts/Disclaimer.aspx).
 
 Every public source also tells the assistant not to imply endorsement and not
 to give investment advice or predict market moves from the releases.
@@ -67,6 +79,9 @@ Their terms allow this use, but there was no feed the connector could read.
 - **Eurostat** (CC BY 4.0): news feeds exist only as long search URLs; not yet tested.
 - **UK Office for National Statistics** (Open Government Licence 3.0): the release feed could not be read as a feed.
 - **Federal Reserve Bank of New York** (press releases may be reused; Liberty Street Economics needs a separate license): no press feed found.
+- **Banco Central do Brasil** (reproduction allowed with the source cited; logo not allowed): its site refuses requests from the connector's host (HTTP 403), though the feeds are public.
+- **Banco de México** (reuse allowed with credit): its feeds cover data series only, with no news or press release feed.
+- **Central Bank of the Republic of Türkiye** (non-commercial use allowed): its feed uses a date and link format the connector can't read yet.
 
 ## Skipped, and why
 
@@ -84,6 +99,9 @@ Their terms allow this use, but there was no feed the connector could read.
 - **Wikinews**: shut down.
 - **Bank of England, FCA, World Bank**: permission needed for reuse.
 - **IMF**: automated download and use by AI models are prohibited.
+- **South African Reserve Bank, Bank of Korea**: prior written permission needed.
+- **Bank Indonesia**: no reuse terms found.
+- **Gulf central banks (Kuwait, Bahrain, Oman) and Danmarks Nationalbank**: waiting on permission or a feed.
 - **U.S. Treasury, FDIC**: terms page silent or could not be read.
 
 ## Adding another source

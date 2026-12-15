@@ -266,6 +266,73 @@
       "limits": "Headlines and links only",
       "checked": "2026-12-15",
       "config": "snb.config.json"
+    },
+    {
+      "id": "rbnz",
+      "kind": "public-markets",
+      "name": "Reserve Bank of New Zealand",
+      "license": "Reserve Bank of New Zealand copyright: reproduction allowed with the Bank acknowledged as source and copyright owner",
+      "licenseUrl": "https://www.rbnz.govt.nz/copyright",
+      "termsUrl": "https://www.rbnz.govt.nz/copyright",
+      "conditions": [
+        "Acknowledge the Bank as source and copyright owner",
+        "Reproduce accurately and not in a misleading way",
+        "Automated reads at most 120 an hour, with the Bank's agent name format",
+        "Third-party material not covered"
+      ],
+      "limits": "Headlines and links only",
+      "checked": "2026-12-15",
+      "config": "rbnz.config.json"
+    },
+    {
+      "id": "norges-bank",
+      "kind": "public-markets",
+      "name": "Norges Bank",
+      "license": "Norges Bank terms: copies allowed with Norges Bank quoted as source and no changes",
+      "licenseUrl": "https://www.norges-bank.no/en/disclaimer/",
+      "termsUrl": "https://www.norges-bank.no/en/disclaimer/",
+      "conditions": [
+        "Quote Norges Bank as the source",
+        "No changes to the content",
+        "No framing of the Bank's pages",
+        "Links may not be used for promotion"
+      ],
+      "limits": "Headlines and links only",
+      "checked": "2026-12-15",
+      "config": "norges-bank.config.json"
+    },
+    {
+      "id": "riksbank",
+      "kind": "public-markets",
+      "name": "Sveriges Riksbank",
+      "license": "Riksbank open data: publications, decisions and speeches free to reuse with the source and date stated",
+      "licenseUrl": "https://www.riksbank.se/en-gb/about-the-riksbank/about-the-website/open-data--information-available-for-re-use/",
+      "termsUrl": "https://www.riksbank.se/en-gb/about-the-riksbank/about-the-website/open-data--information-available-for-re-use/",
+      "conditions": [
+        "Free to reuse without asking",
+        "State Sveriges Riksbank as the source, with the date",
+        "Do not suggest an official collaboration or partnership"
+      ],
+      "limits": "Headlines and links only",
+      "checked": "2026-12-15",
+      "config": "riksbank.config.json"
+    },
+    {
+      "id": "rbi",
+      "kind": "public-markets",
+      "name": "Reserve Bank of India",
+      "license": "Reserve Bank of India terms: reproduction allowed, accurate and unmodified, with the RBI acknowledged",
+      "licenseUrl": "https://rbi.org.in/Scripts/Disclaimer.aspx",
+      "termsUrl": "https://rbi.org.in/Scripts/Disclaimer.aspx",
+      "conditions": [
+        "Reproduce accurately and without changes",
+        "Acknowledge the RBI as the source",
+        "No endorsement implied",
+        "Third-party material not covered"
+      ],
+      "limits": "Headlines and links only",
+      "checked": "2026-12-15",
+      "config": "rbi.config.json"
     }
   ]
 }

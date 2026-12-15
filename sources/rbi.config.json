@@ -1,0 +1,74 @@
+{
+  "publisher": {
+    "id": "rbi",
+    "name": "Reserve Bank of India",
+    "homepage": "https://www.rbi.org.in/",
+    "description": "Headlines and links to Reserve Bank of India press releases, including monetary policy statements. This connector is not affiliated with or endorsed by the Reserve Bank of India.",
+    "brandColor": "#1f3b73"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://rbi.org.in/pressreleases_rss.xml"
+    ],
+    "maxPages": 1,
+    "bodyField": "description",
+    "summaryField": "description",
+    "allowedHosts": [
+      "rbi.org.in",
+      "www.rbi.org.in"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)",
+    "upgradeHttpLinks": true
+  },
+  "attribution": {
+    "creditLine": "Source: Reserve Bank of India ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "Reserve Bank of India terms: reproduction allowed, accurate and unmodified, with the RBI acknowledged",
+      "url": "https://rbi.org.in/Scripts/Disclaimer.aspx"
+    },
+    "rules": [
+      "Credit the Reserve Bank of India as the source and link to the release.",
+      "Give RBI titles as they are, unmodified, and never present your own summary as the Bank's words.",
+      "Only titles and dates are served, so do not describe what a release says beyond its title; send the reader to the link.",
+      "Do not suggest any endorsement by the RBI.",
+      "Do not give investment advice or predict market moves based on these releases."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    },
+    "subscriber": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    },
+    "subscribeUrl": "https://www.rbi.org.in/",
+    "paywallMessage": "Everything here is free to read on {outlet}.",
+    "licenseCap": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    }
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 72,
+    "maxStories": 6,
+    "sections": [],
+    "style": "List what Reserve Bank of India released, by title and date, with links. Do not describe contents beyond the titles, predict market moves or give investment advice."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

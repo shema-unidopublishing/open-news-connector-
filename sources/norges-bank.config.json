@@ -1,0 +1,72 @@
+{
+  "publisher": {
+    "id": "norges-bank",
+    "name": "Norges Bank",
+    "homepage": "https://www.norges-bank.no/en/",
+    "description": "Headlines and links to Norges Bank press releases in English, including policy rate decisions. This connector is not affiliated with or endorsed by Norges Bank.",
+    "brandColor": "#002a5c"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.norges-bank.no/en/rss-feeds/Press-releases---Norges-Bank/?rss=true"
+    ],
+    "maxPages": 1,
+    "bodyField": "description",
+    "summaryField": "description",
+    "allowedHosts": [
+      "www.norges-bank.no"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "Source: Norges Bank ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "Norges Bank terms: copies allowed with Norges Bank quoted as source and no changes",
+      "url": "https://www.norges-bank.no/en/disclaimer/"
+    },
+    "rules": [
+      "Credit Norges Bank as the source and link to the release.",
+      "Give Norges Bank titles as they are, unchanged, and never present your own summary as the Bank's words.",
+      "Only titles and dates are served, so do not describe what a release says beyond its title; send the reader to the link.",
+      "Do not suggest any connection with or promotion by Norges Bank.",
+      "Do not give investment advice or predict market moves based on these releases."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    },
+    "subscriber": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    },
+    "subscribeUrl": "https://www.norges-bank.no/en/",
+    "paywallMessage": "Everything here is free to read on {outlet}.",
+    "licenseCap": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    }
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 72,
+    "maxStories": 6,
+    "sections": [],
+    "style": "List what Norges Bank released, by title and date, with links. Do not describe contents beyond the titles, predict market moves or give investment advice."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}

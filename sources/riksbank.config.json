@@ -1,0 +1,73 @@
+{
+  "publisher": {
+    "id": "riksbank",
+    "name": "Sveriges Riksbank",
+    "homepage": "https://www.riksbank.se/en-gb/",
+    "description": "Headlines and links to Sveriges Riksbank press releases and speeches in English, including policy rate decisions. This connector is not affiliated with or endorsed by the Riksbank.",
+    "brandColor": "#003a70"
+  },
+  "source": {
+    "type": "rss",
+    "feeds": [
+      "https://www.riksbank.se/en-gb/rss/press-releases/",
+      "https://www.riksbank.se/en-gb/rss/speeches/"
+    ],
+    "maxPages": 1,
+    "bodyField": "description",
+    "summaryField": "description",
+    "allowedHosts": [
+      "www.riksbank.se"
+    ],
+    "cacheSeconds": 900,
+    "userAgent": "PublisherNewsConnector/0.1 (+https://news.unidopublishing.com/sources; reads public feeds, links back to every item)"
+  },
+  "attribution": {
+    "creditLine": "Source: Sveriges Riksbank ({url}).",
+    "requireLink": true,
+    "license": {
+      "name": "Riksbank open data: publications, decisions and speeches free to reuse with the source and date stated",
+      "url": "https://www.riksbank.se/en-gb/about-the-riksbank/about-the-website/open-data--information-available-for-re-use/"
+    },
+    "rules": [
+      "Credit Sveriges Riksbank as the source, give the date, and link to the release.",
+      "Give Riksbank titles as they are, and never present your own summary as the Bank's words.",
+      "Only titles and dates are served, so do not describe what a release says beyond its title; send the reader to the link.",
+      "Do not present this as an official collaboration or partnership with the Riksbank.",
+      "Do not give investment advice or predict market moves based on these releases."
+    ]
+  },
+  "access": {
+    "anonymous": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    },
+    "subscriber": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    },
+    "subscribeUrl": "https://www.riksbank.se/en-gb/",
+    "paywallMessage": "Everything here is free to read on {outlet}.",
+    "licenseCap": {
+      "body": "none",
+      "maxWords": 0,
+      "maxQuoteWords": 30
+    }
+  },
+  "entitlements": {
+    "type": "open"
+  },
+  "brief": {
+    "title": "Today from {outlet}",
+    "synthesisTitle": "Today in {outlet}: the big picture",
+    "sinceHours": 72,
+    "maxStories": 6,
+    "sections": [],
+    "style": "List what Sveriges Riksbank released, by title and date, with links. Do not describe contents beyond the titles, predict market moves or give investment advice."
+  },
+  "metering": {
+    "publicStats": true,
+    "trackClicks": true
+  }
+}
