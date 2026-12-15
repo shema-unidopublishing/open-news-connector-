@@ -479,13 +479,19 @@ export function recentMoves(snap: RatesSnapshot, days: number, now: number): Pol
   return filterRows(snap.rows, undefined, days, now).rows;
 }
 
+/** The credit notices that apply to these rate moves' sources. */
+export function movesNotices(moves: PolicyRow[], snap: RatesSnapshot): string[] {
+  return snap.notices.filter((n) => moves.some((r) => (r.sources.includes("BIS") && n === RATE_NOTICES.bis) || (r.sources.includes("ECB") && n === RATE_NOTICES.ecb) || (r.sources.includes("Bank of Canada") && n === RATE_NOTICES.boc) || (r.sources.includes("Norges Bank") && n === RATE_NOTICES.norges) || (r.sources.includes("Sveriges Riksbank") && n === RATE_NOTICES.riksbank) || (r.sources.includes("Banco de México") && n === RATE_NOTICES.banxico) || (r.sources.includes("New York Fed") && n.startsWith("The EFFR"))));
+}
+
 export function renderMovesForBrief(moves: PolicyRow[], snap: RatesSnapshot): string {
   if (!moves.length) return "";
   const list = moves.map((r) => `- ${r.country} (${r.bank}): ${r.display}, changed ${change(r)}. Source: ${r.sources.join(", ")}.`).join("\n");
-  const notes = snap.notices.filter((n) => moves.some((r) => (r.sources.includes("BIS") && n === RATE_NOTICES.bis) || (r.sources.includes("ECB") && n === RATE_NOTICES.ecb) || (r.sources.includes("Bank of Canada") && n === RATE_NOTICES.boc) || (r.sources.includes("Norges Bank") && n === RATE_NOTICES.norges) || (r.sources.includes("Sveriges Riksbank") && n === RATE_NOTICES.riksbank) || (r.sources.includes("Banco de México") && n === RATE_NOTICES.banxico) || (r.sources.includes("New York Fed") && n.startsWith("The EFFR"))));
+  const notes = movesNotices(moves, snap);
   return (
     `\n\nCentral bank policy rate moves in the last 7 days:\n${list}\n\n` +
-    `After the five cards, add one short extra card titled "Rate moves" that lists these changes with their dates and sources. ` +
+    `show_briefing adds these as a "Rate moves" card with their credits. If you write the briefing as text instead, ` +
+    `after the five cards add one short extra card titled "Rate moves" that lists these changes with their dates and sources. ` +
     `Facts only, no market predictions. Credit:\n${notes.map((x) => `- ${x}`).join("\n")}`
   );
 }

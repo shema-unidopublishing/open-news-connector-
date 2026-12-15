@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daily briefing</title>
+<style>
+/*KIT_CSS*/
+.mast{padding:20px 22px 14px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 5%,var(--paper)),var(--paper));border-bottom:1px solid var(--line)}
+.kick{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.kick .live{width:7px;height:7px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 3px color-mix(in srgb,#e5484d 22%,transparent)}
+.mast h1{font-size:26px;line-height:1.1;margin:6px 0 4px}
+.mast .sub{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:6px;padding:12px 22px 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;font:600 12.5px/1 var(--sans);padding:8px 12px;color:var(--muted);min-height:34px}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:16px 22px 20px}
+.num{font:700 13px/1 var(--sans);color:var(--faint);letter-spacing:.02em}
+.slide h2{font-size:22px;line-height:1.2;margin:8px 0 10px}
+.prose{font-family:var(--serif);font-size:16px;line-height:1.6;margin:0}
+.prose strong{font-weight:700}
+.prose .today{display:block;margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--soft);font-family:var(--sans);font-size:14px}
+.prose .today strong{font-weight:650}
+.sec{margin-top:18px}
+.lab{font:650 12px/1 var(--sans);color:var(--muted);margin-bottom:8px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.stat b{display:block;font:700 22px/1.1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+.ppl{display:flex;flex-direction:column;gap:6px}
+.p{display:flex;align-items:center;gap:10px;font-size:14px}
+.av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:650 11.5px/1 var(--sans);color:var(--muted)}
+.p span{color:var(--muted)}
+.asks{display:flex;flex-wrap:wrap;gap:7px}
+.src{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.s{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border-top:1px solid var(--line);text-decoration:none}
+.s:first-child{border-top:0}
+.s:hover{background:var(--soft)}
+.s .mark{width:24px;height:24px;font-size:9px;border-radius:7px}
+.s .t{font-size:13.5px;line-height:1.35}
+.s .t small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.s svg{width:14px;height:14px;color:var(--faint);margin-top:3px}
+.rates .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rates .row:first-of-type{border-top:0}
+.flag{font-size:24px;line-height:1}
+.rates .nm b{display:block;font-size:14.5px}.rates .nm span{font-size:12.5px;color:var(--muted)}
+.rates .v{text-align:right}
+.rates .v b{display:block;font:700 20px/1.1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.rates .v .delta{margin-top:5px}
+.notes{margin-top:14px;padding:12px;border-radius:12px;background:var(--soft)}
+.notes p{margin:0 0 6px}.notes p:last-child{margin:0}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-top:1px solid var(--line);background:var(--soft)}
+.nav .btn{padding:8px 12px;min-height:36px}
+.nav .btn[disabled]{opacity:.4;cursor:default}
+.dots{display:flex;gap:5px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ink)}
+.note{margin:14px 22px 0;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="root"><div class="card empty">Putting today’s briefing together…</div></div>
+<script>
+/*KIT_JS*/
+(function () {
+  var root = document.getElementById("root"), E = Kit.esc;
+  function flag(code) {
+    if (code === "XM") return "🇪🇺";
+    if (!/^[A-Z]{2}$/.test(code || "")) return "";
+    return String.fromCodePoint(0x1f1e6 + code.charCodeAt(0) - 65, 0x1f1e6 + code.charCodeAt(1) - 65);
+  }
+  function ini(n) { return String(n).split(/\s+/).filter(function (w) { return /^[A-Z]/.test(w); }).slice(0, 2).map(function (w) { return w[0]; }).join(""); }
+  function slide(c, i) {
+    return '<section class="slide" aria-label="Card ' + (i + 1) + '"><div class="num">' + (i + 1) + ' of CARDS</div><h2>' + E(c.headline) + '</h2>' +
+      '<p class="prose"><strong>' + E(c.lede) + '</strong> ' + E(c.body) +
+      (c.today ? '<span class="today"><strong>Today:</strong> ' + E(c.today) + '</span>' : "") + '</p>' +
+      (c.numbers && c.numbers.length ? '<div class="sec"><div class="lab">Key numbers</div><div class="nums">' + c.numbers.map(function (n) { return '<div class="stat"><b>' + E(n.value) + '</b><span>' + E(n.label) + '</span></div>'; }).join("") + '</div></div>' : "") +
+      (c.people && c.people.length ? '<div class="sec"><div class="lab">Key people</div><div class="ppl">' + c.people.map(function (p) { return '<div class="p"><span class="av">' + E(ini(p.name)) + '</span><div><b>' + E(p.name) + '</b> <span>' + E(p.role) + '</span></div></div>'; }).join("") + '</div></div>' : "") +
+      (c.ask && c.ask.length ? '<div class="sec"><div class="lab">Ask next</div><div class="asks">' + c.ask.map(function (q) { return '<button class="chip" data-ask="' + E(q) + '">' + E(q) + '</button>'; }).join("") + '</div></div>' : "") +
+      (c.sources && c.sources.length ? '<div class="sec"><div class="lab">Sources</div><div class="src">' + c.sources.map(function (s) {
+        return '<a class="s" href="#" data-href="' + E(s.link) + '">' + Kit.mark(s.outlet, s.brandColor) + '<span class="t">' + E(s.headline) + '<small>' + E(s.outlet) + (s.license ? " · " + E(s.license.name) : "") + '</small></span>' + Kit.icon.out + '</a>';
+      }).join("") + '</div></div>' : "") +
+      '</section>';
+  }
+  function moves(m, i, total) {
+    return '<section class="slide rates" aria-label="Rate moves"><div class="num">Extra card</div><h2>Rate moves</h2>' +
+      '<p class="credit" style="margin:0 0 6px">Central bank policy rate changes in the last ' + E(m.days || 7) + ' days. Facts only.</p>' +
+      m.rows.map(function (r) {
+        var bp = r.changeBp, cls = bp > 0 ? "up" : "down", arrow = bp > 0 ? "▲" : "▼";
+        return '<div class="row"><span class="flag" aria-hidden="true">' + flag(r.code) + '</span><div class="nm"><b>' + E(r.country) + '</b><span>' + E(r.bank) + ' · ' + Kit.date(r.changed) + ' · ' + E(r.sources.join(", ")) + '</span></div>' +
+          '<div class="v"><b>' + E(r.display) + '</b><span class="delta ' + cls + '">' + arrow + " " + (bp > 0 ? "+" : "") + E(bp) + ' bp</span></div></div>';
+      }).join("") +
+      '<div class="notes credit">' + m.notices.map(function (n) { return "<p>" + E(n) + "</p>"; }).join("") + '</div></section>';
+  }
+  Kit.start("open-news-briefing", function (v) {
+    var cards = v.cards || [], total = cards.length + (v.moves && v.moves.rows && v.moves.rows.length ? 1 : 0);
+    if (!total) { root.innerHTML = '<div class="card empty">No briefing today.</div>'; return; }
+    var tabs = cards.map(function (c, i) { return String(i + 1); });
+    if (total > cards.length) tabs.push("Rate moves");
+    root.innerHTML = '<div class="card"><div class="mast"><div class="kick"><span class="live"></span>' + Kit.date(v.date, true) + '</div>' +
+      '<h1>' + E(v.title || "Today’s briefing") + '</h1><div class="sub">' + cards.length + (cards.length === 1 ? " storyline" : " storylines") + (v.stories ? " from " + E(v.stories) + " stories" : "") + (v.outlets ? " across " + E(v.outlets) + " outlets" : "") + '</div></div>' +
+      (v.note ? '<p class="note">' + E(v.note) + '</p>' : "") +
+      '<div class="tabs" role="tablist">' + tabs.map(function (t, i) { return '<button class="tab" role="tab" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + E(t) + '</button>'; }).join("") + '</div>' +
+      '<div class="track">' + cards.map(slide).join("").replace(/CARDS/g, cards.length) + (total > cards.length ? moves(v.moves) : "") + '</div>' +
+      '<div class="nav"><button class="btn" data-go="-1">← Back</button><div class="dots">' + tabs.map(function (t, i) { return '<i class="' + (i ? "" : "on") + '"></i>'; }).join("") + '</div><button class="btn" data-go="1">Next →</button></div></div>';
+    Kit.wire(root);
+    var track = root.querySelector(".track"), slides = root.querySelectorAll(".slide"), tabEls = root.querySelectorAll(".tab"), dots = root.querySelectorAll(".dots i"), cur = 0;
+    function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: i * track.clientWidth }); mark(i); }
+    function mark(i) {
+      cur = i;
+      tabEls.forEach(function (t, k) { t.setAttribute("aria-selected", k === i); });
+      dots.forEach(function (d, k) { d.className = k === i ? "on" : ""; });
+      root.querySelector('[data-go="-1"]').disabled = i === 0;
+      root.querySelector('[data-go="1"]').disabled = i === slides.length - 1;
+      track.style.height = slides[i].offsetHeight + "px";
+      Kit.size();
+    }
+    tabEls.forEach(function (t) { t.addEventListener("click", function () { go(+t.getAttribute("data-i")); }); });
+    root.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { go(cur + +b.getAttribute("data-go")); }); });
+    track.addEventListener("scroll", function () { var i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) mark(i); });
+    document.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
+    track.style.alignItems = "flex-start";
+    mark(0);
+  });
+})();
+</script>
+</body>
+</html>

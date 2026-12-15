@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Article</title>
+<style>
+/*KIT_CSS*/
+.band{height:6px;background:var(--b,var(--brand))}
+.wrap{padding:20px 22px 18px}
+.top{display:flex;align-items:center;gap:11px}
+.top .who{display:flex;flex-direction:column;line-height:1.25}
+.top .who b{font-size:14px}
+.top .who span{font-size:12.5px;color:var(--muted)}
+h1{font-size:clamp(21px,4.6vw,27px);line-height:1.17;margin:16px 0 8px}
+.by{font-size:13px;color:var(--muted)}
+.body{margin-top:14px;font-family:var(--serif);font-size:16.5px;line-height:1.62}
+.body p{margin:0 0 12px}
+.body p:first-child{font-size:17.5px}
+.fade{position:relative;margin-top:-4px;font:italic 13px/1.4 var(--sans);color:var(--muted);display:flex;align-items:center;gap:10px}
+.fade::before{content:"";flex:1;height:1px;background:var(--line)}
+.fade::after{content:"";flex:1;height:1px;background:var(--line)}
+.pay{margin-top:14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--b,var(--brand)) 9%,var(--paper));font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.foot{display:flex;gap:10px;align-items:flex-start;padding:14px 22px;background:var(--soft);border-top:1px solid var(--line)}
+.foot .pill{background:var(--paper);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div id="root"><div class="card empty">Loading article…</div></div>
+<script>
+/*KIT_JS*/
+(function () {
+  var root = document.getElementById("root"), E = Kit.esc;
+  Kit.start("open-news-article", function (v) {
+    if (!v || !v.headline) return;
+    var a = v.attribution || {}, outlet = (v.publisher && v.publisher.name) || a.outlet, color = v.publisher && v.publisher.brandColor;
+    var paras = (v.body && v.body.paragraphs ? v.body.paragraphs : []).slice(0, 3);
+    if (!paras.length && v.summary) paras = [v.summary];
+    var lic = a.license ? ' Licensed under <a href="#" data-href="' + E(a.license.url) + '">' + E(a.license.name) + "</a>." : "";
+    root.innerHTML = '<article class="card" style="' + Kit.brandVars(color) + '"><div class="band"></div><div class="wrap">' +
+      '<div class="top">' + Kit.mark(outlet, color, true) + '<div class="who"><b>' + E(outlet) + '</b><span>' + Kit.date(v.published, true) + '</span></div></div>' +
+      '<h1>' + E(v.headline) + '</h1>' +
+      (v.byline ? '<div class="by">' + E(v.byline) + '</div>' : "") +
+      '<div class="body">' + paras.map(function (p) { return "<p>" + E(p) + "</p>"; }).join("") + '</div>' +
+      (v.body && v.body.truncated ? '<div class="fade">The article continues on ' + E(a.outlet || outlet) + '</div>' : "") +
+      (v.paywall ? '<div class="pay">' + E(v.paywall.message) + '</div>' : "") +
+      '<div class="actions"><button class="btn primary" data-href="' + E(v.link) + '">Read on ' + E(a.outlet || outlet) + Kit.icon.out + '</button>' +
+      (v.paywall && v.paywall.subscribeUrl ? '<button class="btn" data-href="' + E(v.paywall.subscribeUrl) + '">Subscribe</button>' : "") +
+      '<button class="btn" data-ask="' + E("Summarize this " + (a.outlet || outlet) + " story in three bullets, with its credit") + '">Summarize</button></div>' +
+      '</div><div class="foot">' + Kit.license(a.license) + '<div class="credit">' + E(a.creditLine) + lic + '</div></div></article>';
+    Kit.wire(root);
+  });
+})();
+</script>
+</body>
+</html>

@@ -20,6 +20,7 @@ The briefing is five cards. Each card ties several of the day's stories into one
    - **Ask next:** two to four questions under 80 characters each, from different angles, with no advice
    - **Sources:** outlet, headline and link for each story the card uses
 7. If the tool's answer includes "Central bank policy rate moves in the last 7 days", add the Rate moves card after the five cards, as described below. If it doesn't, leave the card out and don't mention it.
+8. Show the briefing with the connector's `show_briefing` tool. Pass each card's headline, bold lede sentence (`lede`), the rest of the text (`body`), any event happening today (`today`), Key People, Key Numbers, Ask next questions, and the ids of the stories it uses as `sources`, plus the story and outlet counts from `daily_brief`. It adds each story's link, credit and license and the Rate moves card, and shows the reader the cards. Don't repeat the cards as text after it. Write the cards as text, as described here, only if `show_briefing` fails or isn't available.
 
 ## The Rate moves card
 

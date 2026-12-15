@@ -20,10 +20,86 @@ import type { MeterSink } from "./metering.js";
 import { Policy, renderArticleForModel, type SearchHit } from "./policy.js";
 import { searchScored } from "./search.js";
 import { CARD_HTML, CARD_URI } from "./ui/card.js";
+import { BRIEFING_HTML, BRIEFING_URI, RATES_HTML, RATES_URI, SEARCH_HTML, SEARCH_URI } from "./ui/widgets.js";
 import { CARDS_TITLE, renderCardsForModel } from "./cards.js";
-import { RatesService, type RatesSnapshot, filterRows, recentMoves, renderMovesForBrief, renderRatesForModel } from "./rates.js";
+import { RatesService, type RatesSnapshot, filterRows, movesNotices, recentMoves, renderMovesForBrief, renderRatesForModel } from "./rates.js";
 
 export const OPEN_NEWS_NAME = "Open News Connector";
+
+export const SHOW_BRIEFING_HINT =
+  "To show the briefing, call show_briefing with your cards: for each, the headline, the bold lede sentence, the rest of the text, " +
+  "any event happening today, Key People, Key Numbers, Ask next questions, and the ids of the stories it uses as sources. " +
+  "It adds each story's link, credit and license, and the Rate moves card, and shows the reader the cards. " +
+  "Write the cards as text only if show_briefing fails.";
+
+interface BriefCardIn {
+  headline: string;
+  lede: string;
+  body: string;
+  today?: string;
+  people: Array<{ name: string; role: string }>;
+  numbers: Array<{ value: string; label: string }>;
+  ask: string[];
+  sources: string[];
+}
+
+function briefStr(o: Record<string, unknown>, k: string, max: number, where: string, required = true): string | undefined {
+  const v = o[k];
+  if (v === undefined || v === null || v === "") {
+    if (required) throw new InvalidParams(`${where}.${k} is required`);
+    return undefined;
+  }
+  if (typeof v !== "string") throw new InvalidParams(`${where}.${k} must be text`);
+  const t = v.trim();
+  if (t.length > max) throw new InvalidParams(`${where}.${k} must be at most ${max} characters`);
+  return t;
+}
+
+function briefList(o: Record<string, unknown>, k: string, max: number, where: string): unknown[] {
+  const v = o[k];
+  if (v === undefined) return [];
+  if (!Array.isArray(v) || v.length > max) throw new InvalidParams(`${where}.${k} must be a list of at most ${max}`);
+  return v;
+}
+
+function obj(v: unknown, where: string): Record<string, unknown> {
+  if (!v || typeof v !== "object" || Array.isArray(v)) throw new InvalidParams(`${where} must be an object`);
+  return v as Record<string, unknown>;
+}
+
+function parseBriefCards(a: Record<string, unknown>): BriefCardIn[] {
+  const raw = a.cards;
+  if (!Array.isArray(raw) || raw.length < 1 || raw.length > 5) throw new InvalidParams("cards must be a list of 1 to 5 cards");
+  return raw.map((c0, i) => {
+    const w = `cards[${i}]`;
+    const c = obj(c0, w);
+    const sources = briefList(c, "sources", 6, w).map((x, j) => {
+      if (typeof x !== "string" || x.length > 80) throw new InvalidParams(`${w}.sources[${j}] must be a story id`);
+      return x;
+    });
+    if (!sources.length) throw new InvalidParams(`${w}.sources needs at least one story id from daily_brief`);
+    return {
+      headline: briefStr(c, "headline", 160, w)!,
+      lede: briefStr(c, "lede", 500, w)!,
+      body: briefStr(c, "body", 1200, w)!,
+      today: briefStr(c, "today", 240, w, false),
+      people: briefList(c, "people", 3, w).map((p, j) => {
+        const o = obj(p, `${w}.people[${j}]`);
+        return { name: briefStr(o, "name", 80, `${w}.people[${j}]`)!, role: briefStr(o, "role", 140, `${w}.people[${j}]`)! };
+      }),
+      numbers: briefList(c, "numbers", 3, w).map((n, j) => {
+        const o = obj(n, `${w}.numbers[${j}]`);
+        return { value: briefStr(o, "value", 24, `${w}.numbers[${j}]`)!, label: briefStr(o, "label", 80, `${w}.numbers[${j}]`)! };
+      }),
+      ask: briefList(c, "ask", 4, w).map((q, j) => {
+        if (typeof q !== "string" || q.length > 120) throw new InvalidParams(`${w}.ask[${j}] must be a question under 120 characters`);
+        return q.trim();
+      }),
+      sources,
+    };
+  });
+}
+
 
 export interface Member {
   /** The source's id on this deployment, as in /s/<id>/mcp. */
@@ -47,7 +123,36 @@ export interface CombinedDeps {
   rates?: RatesService;
 }
 
-export type CombinedHit = SearchHit & { outlet: string; source: string; creditLine: string };
+export type CombinedHit = SearchHit & {
+  outlet: string;
+  source: string;
+  creditLine: string;
+  /** The outlet's brand color and license, for the cards. */
+  brandColor: string;
+  license?: { name: string; url: string };
+};
+
+/** Tool _meta that shows a card in Claude (MCP Apps) and ChatGPT (Apps SDK). */
+function cardMeta(uri: string, invoking: string, invoked: string): Record<string, unknown> {
+  return {
+    ui: { resourceUri: uri },
+    "ui/resourceUri": uri,
+    "openai/outputTemplate": uri,
+    "openai/widgetAccessible": false,
+    "openai/toolInvocation/invoking": invoking,
+    "openai/toolInvocation/invoked": invoked,
+  };
+}
+
+/** Resource _meta for a card that makes no outside requests. */
+function cardResourceMeta(description: string): Record<string, unknown> {
+  return {
+    ui: { prefersBorder: false, csp: { connectDomains: [], resourceDomains: [] } },
+    "openai/widgetDescription": description,
+    "openai/widgetPrefersBorder": false,
+    "openai/widgetCSP": { connect_domains: [], resource_domains: [] },
+  };
+}
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -144,6 +249,8 @@ export function createCombined(deps: CombinedDeps) {
         outlet: m.cfg.publisher.name,
         source: m.id,
         creditLine: fill(m.cfg.attribution.creditLine, { outlet: m.cfg.publisher.name, byline: byline(a.authors), url: a.url }),
+        brandColor: m.cfg.publisher.brandColor,
+        ...(m.cfg.attribution.license ? { license: { name: m.cfg.attribution.license.name, url: m.cfg.attribution.license.url } } : {}),
       };
     }
 
@@ -174,6 +281,7 @@ export function createCombined(deps: CombinedDeps) {
           additionalProperties: false,
         },
         annotations: { title: "Search the news", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+        _meta: cardMeta(SEARCH_URI, "Searching the news…", "Stories ready"),
         parse: (a) => ({ query: optString(a, "query", 200), topic: optString(a, "topic", 80), chosen: pick(parseSources(a)), limit: optInt(a, "limit", 1, 10, 6) }),
         handler: async ({ query, topic, chosen, limit }) => {
           const { ok, down } = await lists(chosen);
@@ -196,7 +304,7 @@ export function createCombined(deps: CombinedDeps) {
               ]
             : [query ? `No stories matched "${query}".` : "No stories are available right now."];
           if (down.length) lines.push("", `Couldn't reach ${down.join(", ")} just now, so they're missing from these results.`);
-          return { content: [{ type: "text", text: lines.join("\n") }], structuredContent: { results: hits, unavailable: down } };
+          return { content: [{ type: "text", text: lines.join("\n") }], structuredContent: { ...(query ? { query } : {}), results: hits, unavailable: down } };
         },
       })
       .tool({
@@ -260,6 +368,33 @@ export function createCombined(deps: CombinedDeps) {
         },
         read: async () => CARD_HTML,
       })
+      .resource({
+        uri: SEARCH_URI,
+        name: "search-results",
+        title: "Search results",
+        description: "Shows search results with each story's outlet, byline, license and link.",
+        mimeType: "text/html;profile=mcp-app",
+        _meta: cardResourceMeta("A list of news stories, each with its outlet, byline, license and a link back."),
+        read: async () => SEARCH_HTML,
+      })
+      .resource({
+        uri: RATES_URI,
+        name: "policy-rates",
+        title: "Policy rates",
+        description: "Shows central bank policy rates, recent moves, reference rates and every source notice.",
+        mimeType: "text/html;profile=mcp-app",
+        _meta: cardResourceMeta("A table of central bank policy rates with recent moves and source credits."),
+        read: async () => RATES_HTML,
+      })
+      .resource({
+        uri: BRIEFING_URI,
+        name: "daily-briefing",
+        title: "Daily briefing",
+        description: "Shows the five-card daily briefing with its sources, credits and Rate moves.",
+        mimeType: "text/html;profile=mcp-app",
+        _meta: cardResourceMeta("A daily news briefing as swipeable cards, each with its sources and credits."),
+        read: async () => BRIEFING_HTML,
+      })
       .tool({
         name: "daily_brief",
         title: "Daily news brief",
@@ -321,6 +456,7 @@ export function createCombined(deps: CombinedDeps) {
             let text = renderCardsForModel({ date: new Date(t).toISOString().slice(0, 10), windowHours: sinceHours, fellBackToLatest: fellBack, sections, maxQuoteWords: quote });
             if (down.length) text += `\n\nCouldn't reach ${down.join(", ")} just now, so they're missing from this briefing. Say so.`;
             if (early) text += await briefMoves(early);
+            text += `\n\n${SHOW_BRIEFING_HINT}`;
             return {
               content: [{ type: "text", text }],
               structuredContent: { title: CARDS_TITLE, format, date: new Date(t).toISOString().slice(0, 10), windowHours: sinceHours, fellBackToLatest: fellBack, maxQuoteWords: quote, sections, unavailable: down },
@@ -347,6 +483,128 @@ export function createCombined(deps: CombinedDeps) {
         },
       })
       .tool({
+        name: "show_briefing",
+        title: "Show the briefing",
+        description:
+          "Show the daily briefing you wrote from daily_brief as cards. Pass up to five cards, each with its headline, the bold lede sentence, " +
+          "the rest of its text, any event happening today, Key People, Key Numbers, Ask next questions and the ids of the stories it uses. " +
+          "The connector adds each story's outlet, link, credit and license, and the Rate moves card. Use only story ids that daily_brief returned.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            cards: {
+              type: "array",
+              minItems: 1,
+              maxItems: 5,
+              items: {
+                type: "object",
+                properties: {
+                  headline: { type: "string", maxLength: 160 },
+                  lede: { type: "string", maxLength: 500, description: "The first sentence, shown in bold." },
+                  body: { type: "string", maxLength: 1200, description: "The rest of the card's 60 to 80 words." },
+                  today: { type: "string", maxLength: 240, description: "Optional: an event a source names for today." },
+                  people: { type: "array", maxItems: 3, items: { type: "object", properties: { name: { type: "string", maxLength: 80 }, role: { type: "string", maxLength: 140 } }, required: ["name", "role"], additionalProperties: false } },
+                  numbers: { type: "array", maxItems: 3, items: { type: "object", properties: { value: { type: "string", maxLength: 24 }, label: { type: "string", maxLength: 80 } }, required: ["value", "label"], additionalProperties: false } },
+                  ask: { type: "array", maxItems: 4, items: { type: "string", maxLength: 120 } },
+                  sources: { type: "array", minItems: 1, maxItems: 6, items: { type: "string", maxLength: 80 }, description: "Story ids from daily_brief, like propublica:abc123." },
+                },
+                required: ["headline", "lede", "body", "sources"],
+                additionalProperties: false,
+              },
+            },
+            stories: { type: "integer", minimum: 0, maximum: 1000, description: "How many stories daily_brief returned." },
+            outlets: { type: "integer", minimum: 0, maximum: 100, description: "How many outlets they came from." },
+            note: { type: "string", maxLength: 300, description: "Optional: a short note, such as why there are fewer than five cards." },
+          },
+          required: ["cards"],
+          additionalProperties: false,
+        },
+        annotations: { title: "Show the briefing", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+        _meta: cardMeta(BRIEFING_URI, "Laying out the briefing…", "Briefing ready"),
+        parse: (a) => ({
+          cards: parseBriefCards(a),
+          stories: a.stories === undefined ? undefined : optInt(a, "stories", 0, 1000, 0),
+          outlets: a.outlets === undefined ? undefined : optInt(a, "outlets", 0, 100, 0),
+          note: optString(a, "note", 300),
+        }),
+        handler: async ({ cards, stories, outlets, note }) => {
+          const early = rates.get().catch(() => undefined);
+          // Look each story up again, so every link, credit and license comes from the source itself.
+          const wanted = new Map<string, Set<string>>();
+          for (const c of cards) for (const id of c.sources) {
+            const i = id.indexOf(":");
+            const m = i > 0 ? byId.get(id.slice(0, i)) : undefined;
+            if (m) (wanted.get(m.id) ?? wanted.set(m.id, new Set()).get(m.id)!).add(id.slice(i + 1));
+          }
+          const found = new Map<string, CombinedHit>();
+          await Promise.all([...wanted].map(async ([mid, ids]) => {
+            const m = byId.get(mid)!;
+            try {
+              const articles = await m.adapter.list();
+              for (const a of articles) if (ids.has(a.id)) found.set(`${mid}:${a.id}`, await hit(m, a));
+            } catch {
+              /* that source is down; its stories show as missing */
+            }
+          }));
+          const missing = [...new Set(cards.flatMap((c) => c.sources).filter((id) => !found.has(id)))];
+          const out = cards.map((c) => ({
+            ...c,
+            sources: c.sources.filter((id) => found.has(id)).map((id) => {
+              const h = found.get(id)!;
+              return { id, outlet: h.outlet, headline: h.headline, byline: h.byline, link: h.link, creditLine: h.creditLine, brandColor: h.brandColor, license: h.license };
+            }),
+          }));
+          const empty = out.filter((c) => !c.sources.length).map((c) => c.headline);
+          if (empty.length) {
+            return {
+              isError: true,
+              content: [{ type: "text", text: `These cards have no story ids this connector can find: ${empty.map((h) => `"${h}"`).join(", ")}. Use the ids daily_brief returned (like propublica:abc123), or call daily_brief again for current ids.` }],
+            };
+          }
+          let moves: { days: number; rows: unknown[]; notices: string[] } | undefined;
+          try {
+            const snap = await Promise.race([early, new Promise<undefined>((r) => setTimeout(() => r(undefined), 4000))]);
+            if (snap) {
+              const rows = recentMoves(snap, 7, now()).filter((r) => r.lastChange && r.previous !== undefined);
+              if (rows.length) {
+                moves = {
+                  days: 7,
+                  rows: rows.map((r) => ({
+                    country: r.country,
+                    code: r.code,
+                    bank: r.bank,
+                    display: r.display.replace(" (target range)", "").replace(" to ", "\u2013") + "%",
+                    changed: r.lastChange,
+                    changeBp: Math.round((r.rate - (r.previous as number)) * 100),
+                    sources: r.sources,
+                  })),
+                  notices: movesNotices(rows, snap),
+                };
+              }
+            }
+          } catch {
+            /* no rate moves card */
+          }
+          const date = new Date(now()).toISOString().slice(0, 10);
+          await deps.meter.record({ type: "brief", at: at(), reader: main.readerHash, tier: main.tier, stories: found.size, topical: false, format: "cards-shown", client });
+          const text = [
+            `Showing the reader today's briefing as ${out.length} card${out.length === 1 ? "" : "s"}${moves ? " plus a Rate moves card" : ""}, with each story's link and credit.`,
+            missing.length ? `These ids weren't found and were left off: ${missing.join(", ")}.` : "",
+            "Don't repeat the cards in your reply. One short line is enough, unless this app can't show cards: then write the briefing out as text, with each source's link.",
+            "",
+            ...out.flatMap((c, i) => [
+              `${i + 1}. ${c.headline}`,
+              `   ${c.lede} ${c.body}`,
+              ...c.sources.map((x) => `   Source: ${x.outlet}, ${x.headline} (${x.link})`),
+            ]),
+          ].filter((l, i, arr) => l !== "" || arr[i - 1] !== "").join("\n");
+          return {
+            content: [{ type: "text", text }],
+            structuredContent: { title: CARDS_TITLE, date, ...(stories ? { stories } : {}), ...(outlets ? { outlets } : {}), ...(note ? { note } : {}), cards: out, ...(moves ? { moves } : {}) },
+          };
+        },
+      })
+      .tool({
         name: "policy_rates",
         title: "Central bank policy rates",
         description:
@@ -370,6 +628,7 @@ export function createCombined(deps: CombinedDeps) {
           additionalProperties: false,
         },
         annotations: { title: "Central bank policy rates", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+        _meta: cardMeta(RATES_URI, "Checking policy rates…", "Rates ready"),
         parse: (a) => {
           const c = a.countries;
           if (c !== undefined && (!Array.isArray(c) || c.length > 50 || !c.every((x) => typeof x === "string" && x.length <= 60))) {

@@ -83,8 +83,20 @@ test("/mcp is Open News Connector: one link over every live source, ids carry th
   );
   assert.equal(client.getServerVersion()?.title, "Open News Connector");
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ["daily_brief", "find_publishers", "get_article", "policy_rates", "search_articles"]);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ["daily_brief", "find_publishers", "get_article", "policy_rates", "search_articles", "show_briefing"]);
   for (const t of tools) assert.equal(t.annotations?.readOnlyHint, true);
+  const cardTool = (n: string) => (tools.find((t) => t.name === n)?._meta as Record<string, unknown> | undefined)?.["ui/resourceUri"];
+  assert.equal(cardTool("search_articles"), "ui://news-connector/search.html");
+  assert.equal(cardTool("policy_rates"), "ui://news-connector/rates.html");
+  assert.equal(cardTool("show_briefing"), "ui://news-connector/briefing.html");
+  const { resources } = await client.listResources();
+  for (const u of ["search.html", "article-card.html", "briefing.html", "rates.html"]) {
+    const r = await client.readResource({ uri: `ui://news-connector/${u}` });
+    const c = r.contents[0] as { mimeType: string; text: string };
+    assert.equal(c.mimeType, "text/html;profile=mcp-app");
+    assert.match(c.text, /ui\/initialize/);
+    assert.ok(resources.some((x) => x.uri === `ui://news-connector/${u}`));
+  }
   const { prompts } = await client.listPrompts();
   assert.ok(prompts.some((p) => p.name === "daily_briefing"));
   const rates = await client.callTool({ name: "policy_rates", arguments: { countries: ["euro area"] } });
@@ -107,6 +119,23 @@ test("/mcp is Open News Connector: one link over every live source, ids carry th
   assert.match(btext, /Key People/);
   assert.match(btext, /Key Numbers/);
   assert.equal((brief.structuredContent as { format: string }).format, "cards");
+  assert.match(btext, /show_briefing/);
+  const shown = await client.callTool({
+    name: "show_briefing",
+    arguments: {
+      cards: [{ headline: "Schools sat on air filters", lede: "Filters went unused for two years.", body: "Districts bought them and left them boxed.", people: [{ name: "A. Reporter", role: "Wrote the story" }], numbers: [{ value: "2", label: "years unused" }], ask: ["Which districts?"], sources: [hit.id, "nowhere:1"] }],
+      stories: 3,
+      outlets: 1,
+    },
+  });
+  assert.notEqual(shown.isError, true);
+  const sc = shown.structuredContent as { cards: Array<{ sources: Array<{ link: string; outlet: string; brandColor: string }> }> };
+  assert.equal(sc.cards[0].sources.length, 1);
+  assert.equal(sc.cards[0].sources[0].outlet, "Example Gazette");
+  assert.match(sc.cards[0].sources[0].link, /^https:/);
+  assert.match((shown.content as Array<{ text: string }>)[0].text, /nowhere:1/);
+  const noSrc = await client.callTool({ name: "show_briefing", arguments: { cards: [{ headline: "x", lede: "y", body: "z", sources: ["nowhere:1"] }] } });
+  assert.equal(noSrc.isError, true);
   const dir = await client.callTool({ name: "find_publishers", arguments: {} });
   assert.ok((dir.structuredContent as { live: Array<{ id: string; added: boolean }> }).live.every((e) => e.added));
   await client.close();

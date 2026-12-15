@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Search results</title>
+<style>
+/*KIT_CSS*/
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.head h2{font-size:20px;line-height:1.2}
+.head .sub{font-size:13px;color:var(--muted);margin-top:3px}
+.stack{display:flex;margin-right:2px}.stack .mark{width:24px;height:24px;font-size:9.5px;border-radius:7px;margin-left:-6px;box-shadow:0 0 0 2px var(--paper)}
+ol{list-style:none;margin:0;padding:0}
+li{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px}
+li:last-child{border-bottom:0}
+.n{font:600 13px/28px var(--sans);color:var(--faint);text-align:center;font-variant-numeric:tabular-nums}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.top .mark{width:20px;height:20px;font-size:8.5px;border-radius:6px}
+.top b{color:var(--ink);font-weight:650}
+h3{font-size:17px;line-height:1.28;margin:7px 0 4px}
+h3 a{text-decoration:none}h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.by{font-size:12.5px;color:var(--muted)}
+.sum{margin:8px 0 0;font-size:14px;line-height:1.55;color:color-mix(in srgb,var(--ink) 86%,transparent);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row .btn{padding:8px 11px;min-height:34px;font-size:13px}
+.row .pill{margin-left:auto}
+.foot{padding:12px 20px;background:var(--soft);font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:460px){li{grid-template-columns:minmax(0,1fr)}.n{display:none}.row .pill{margin-left:0}}
+</style>
+</head>
+<body>
+<div id="root"><div class="card empty">Finding stories…</div></div>
+<script>
+/*KIT_JS*/
+(function () {
+  var root = document.getElementById("root"), E = Kit.esc;
+  Kit.start("open-news-search", function (v) {
+    var hits = v.results || [];
+    if (!hits.length) { root.innerHTML = '<div class="card empty">No stories matched. Try other words or fewer filters.</div>'; return; }
+    var outlets = [], seen = {};
+    hits.forEach(function (h) { if (!seen[h.outlet]) { seen[h.outlet] = 1; outlets.push(h); } });
+    var title = v.query ? hits.length + " stories on “" + v.query + "”" : hits.length + " stories";
+    var html = '<div class="card"><div class="head"><div><h2>' + E(title) + '</h2><div class="sub">From ' +
+      E(outlets.map(function (h) { return h.outlet; }).join(", ").replace(/, ([^,]*)$/, " and $1")) + '</div></div>' +
+      '<div class="stack">' + outlets.slice(0, 4).map(function (h) { return Kit.mark(h.outlet, h.brandColor); }).join("") + '</div></div><ol>' +
+      hits.map(function (h, i) {
+        return '<li><div class="n">' + (i + 1) + '</div><div>' +
+          '<div class="top">' + Kit.mark(h.outlet, h.brandColor) + '<b>' + E(h.outlet) + '</b><span class="dot">·</span>' + Kit.date(h.published) + '</div>' +
+          '<h3><a href="#" data-href="' + E(h.link) + '">' + E(h.headline) + '</a></h3>' +
+          (h.byline ? '<div class="by">' + E(h.byline) + '</div>' : "") +
+          (h.summary ? '<p class="sum">' + E(h.summary) + '</p>' : "") +
+          '<div class="row">' +
+            '<button class="btn" style="' + Kit.brandVars(h.brandColor) + '" data-href="' + E(h.link) + '">Read on ' + E(h.outlet) + Kit.icon.out + '</button>' +
+            '<button class="btn" data-ask="' + E("Open the " + h.outlet + " story “" + h.headline + "” (id " + h.id + ")") + '">Open here</button>' +
+            Kit.license(h.license) +
+          '</div></div></li>';
+      }).join("") + '</ol>' +
+      (v.unavailable && v.unavailable.length ? '<div class="foot">Couldn’t reach ' + E(v.unavailable.join(", ")) + ' just now.</div>' : "") +
+      '</div>';
+    root.innerHTML = html;
+    Kit.wire(root);
+  });
+})();
+</script>
+</body>
+</html>
