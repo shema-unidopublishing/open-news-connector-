@@ -1,7 +1,7 @@
 {
   "name": "unido-open-news",
   "displayName": "Open News Connector",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A five-card daily news briefing, central bank rate checks and cited news search in Claude, from public-interest newsrooms and public agencies through the Open News Connector.",
   "author": {
     "name": "Unido Publishing",
